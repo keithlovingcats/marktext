@@ -55,6 +55,16 @@ export default function(keybindings: Keybindings): MenuItemConstructorOptions {
       }
     },
     {
+      id: 'wideModeMenuItem',
+      label: t('menu.view.wideMode'),
+      accelerator: keybindings.getAccelerator('view.wide-mode') ?? undefined,
+      type: 'checkbox',
+      checked: false,
+      click(_item, focusedWindow) {
+        actions.toggleWideMode(focusedWindow as BrowserWindow | undefined)
+      }
+    },
+    {
       type: 'separator'
     },
     {

@@ -118,6 +118,7 @@ export interface PreferencesState {
   typewriter: boolean
   focus: boolean
   sourceCode: boolean
+  wideMode: boolean
 
   imageFolderPath: string
   webImages: unknown[]
@@ -137,7 +138,7 @@ interface SetUserDataPayload {
 }
 
 interface ModeTogglePayload {
-  type: keyof PreferencesState | 'typewriter' | 'focus' | 'sourceCode'
+  type: keyof PreferencesState | 'typewriter' | 'focus' | 'sourceCode' | 'wideMode'
   checked: boolean
 }
 
@@ -244,6 +245,7 @@ export const usePreferencesStore = defineStore('preferences', {
     typewriter: false, // typewriter mode
     focus: false,
     sourceCode: false, // source code mode
+    wideMode: false, // wide editor layout (view-only, persisted via layout checkpoint)
 
     imageFolderPath: '',
     webImages: [],

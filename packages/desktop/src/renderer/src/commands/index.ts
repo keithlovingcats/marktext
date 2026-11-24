@@ -588,6 +588,12 @@ const commands: CommandDescriptor[] = [
     }
   },
   {
+    id: 'view.wide-mode',
+    execute: async() => {
+      bus.emit('view:toggle-view-entry', 'wideMode')
+    }
+  },
+  {
     id: 'view.toggle-sidebar',
     execute: async() => {
       bus.emit('view:toggle-layout-entry', 'showSideBar')

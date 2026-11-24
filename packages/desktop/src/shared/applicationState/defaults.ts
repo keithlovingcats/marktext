@@ -15,7 +15,7 @@ export const createDefaultLayout = (
   },
   outline: { visible: true, position: preferences.tocPosition, preferredWidthPx: 220 },
   tabBar: { visible: false },
-  modes: { sourceCode: preferences.sourceCodeModeEnabled, focus: false, typewriter: false }
+  modes: { sourceCode: preferences.sourceCodeModeEnabled, focus: false, typewriter: false, wideMode: false }
 })
 
 export const createEmptyApplicationState = (

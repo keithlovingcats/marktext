@@ -62,6 +62,10 @@ export const toggleTypewriterMode = (win: Win): void => {
   toggleTypeMode(win, 'typewriter')
 }
 
+export const toggleWideMode = (win: Win): void => {
+  toggleTypeMode(win, 'wideMode')
+}
+
 export const reloadImageCache = (win: Win): void => {
   if (win && win.webContents) {
     win.webContents.send('mt::invalidate-image-cache')
@@ -84,6 +88,7 @@ export const loadViewCommands = (commandManager: CommandManager): void => {
     commandManager.add(id, (win: Win) => win?.webContents.send('mt::execute-command-by-id', id))
   }
   commandManager.add(COMMANDS.VIEW_TYPEWRITER_MODE, toggleTypewriterMode)
+  commandManager.add(COMMANDS.VIEW_WIDE_MODE, toggleWideMode)
 
   commandManager.add(COMMANDS.VIEW_DEV_RELOAD, debugReloadWindow)
   commandManager.add(COMMANDS.VIEW_TOGGLE_DEV_TOOLS, debugToggleDevTools)
@@ -128,6 +133,9 @@ export const viewLayoutChanged = (
         break
       case 'focus':
         changeMenuByName(focusModeMenuItemId, value)
+        break
+      case 'wideMode':
+        changeMenuByName('wideModeMenuItem', value)
         break
     }
   }

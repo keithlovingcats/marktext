@@ -131,6 +131,7 @@ export const useLayoutStore = defineStore('layout', () => {
     preferencesStore.SET_MODE({ type: 'sourceCode', checked: state.modes.sourceCode })
     preferencesStore.SET_MODE({ type: 'focus', checked: state.modes.focus })
     preferencesStore.SET_MODE({ type: 'typewriter', checked: state.modes.typewriter })
+    preferencesStore.SET_MODE({ type: 'wideMode', checked: state.modes.wideMode })
     changed = onChange
     initializing = false
   }
@@ -155,7 +156,8 @@ export const useLayoutStore = defineStore('layout', () => {
       modes: {
         sourceCode: preferencesStore.sourceCode,
         focus: preferencesStore.focus,
-        typewriter: preferencesStore.typewriter
+        typewriter: preferencesStore.typewriter,
+        wideMode: preferencesStore.wideMode
       }
     }
   }
@@ -183,7 +185,8 @@ export const useLayoutStore = defineStore('layout', () => {
       openedFilesHeight.value,
       preferencesStore.sourceCode,
       preferencesStore.focus,
-      preferencesStore.typewriter
+      preferencesStore.typewriter,
+      preferencesStore.wideMode
     ],
     () => {
       if (!initializing) changed?.()

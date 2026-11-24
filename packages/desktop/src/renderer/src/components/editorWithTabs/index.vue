@@ -6,7 +6,10 @@
     <tabs v-show="showTabBar" />
     <div class="container">
       <document-outline />
-      <div class="document-body">
+      <div
+        class="document-body"
+        :class="{ wide: wideMode }"
+      >
         <editor
           :markdown="markdown"
           :cursor="cursor"
@@ -27,6 +30,7 @@
 
 <script setup lang="ts">
 import { useLayoutStore } from '@/store/layout'
+import { usePreferencesStore } from '@/store/preferences'
 import { MIN_EDITOR_WIDTH } from '@/util/editorLayout'
 import { storeToRefs } from 'pinia'
 import DocumentOutline from './outline.vue'
@@ -47,6 +51,7 @@ defineProps<{
 }>()
 
 const { effectiveSideBarWidth } = storeToRefs(useLayoutStore())
+const { wideMode } = storeToRefs(usePreferencesStore())
 </script>
 
 <style scoped>

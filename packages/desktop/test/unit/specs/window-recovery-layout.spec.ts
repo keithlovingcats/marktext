@@ -38,7 +38,7 @@ describe('window-owned layout', () => {
     }
     preferred.outline = { visible: false, position: 'right', preferredWidthPx: 390 }
     preferred.tabBar.visible = true
-    preferred.modes = { sourceCode: true, focus: true, typewriter: true }
+    preferred.modes = { sourceCode: true, focus: true, typewriter: true, wideMode: false }
     const changed = vi.fn()
     first.INITIALIZE_WINDOW_LAYOUT(preferred, changed)
     expect(first.CAPTURE_WINDOW_LAYOUT()).toEqual(preferred)
@@ -91,7 +91,7 @@ describe('window-owned layout', () => {
     const layout = useLayoutStore()
     layout.INITIALIZE_WINDOW_LAYOUT({
       ...createDefaultLayout(),
-      modes: { sourceCode: true, focus: true, typewriter: true }
+      modes: { sourceCode: true, focus: true, typewriter: true, wideMode: false }
     })
     const editor = useEditorStore()
     const tab = { id: 'a', readOnly: true, isSaved: true, markdown: 'Text' }
@@ -101,7 +101,8 @@ describe('window-owned layout', () => {
     expect(layout.CAPTURE_WINDOW_LAYOUT().modes).toEqual({
       sourceCode: true,
       focus: true,
-      typewriter: true
+      typewriter: true,
+      wideMode: false
     })
   })
   it('does not expand a hidden sidebar when a folder loads', () => {

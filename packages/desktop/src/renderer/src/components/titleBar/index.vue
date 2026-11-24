@@ -70,12 +70,51 @@
           :mode-changing="!!currentFile?.modeChanging"
           @toggle-reading="setReadingMode"
         />
+        <icon-tooltip
+          v-if="!showCustomTitleBar"
+          :content="t('titleBar.toggleWideMode')"
+        >
+          <button
+            type="button"
+            class="plain-button title-wide-mode-button title-no-drag"
+            :class="{ active: wideMode }"
+            :aria-label="t('titleBar.toggleWideMode')"
+            :aria-pressed="wideMode"
+            @click.stop="toggleWideMode"
+          >
+            <el-icon
+              :size="14"
+              aria-hidden="true"
+            >
+              <Fold v-if="wideMode" />
+              <Expand v-else />
+            </el-icon>
+          </button>
+        </icon-tooltip>
       </div>
       <div
         v-if="titleBarStyle === 'custom' && !isFullScreen && !isOsx"
         class="right-toolbar window-controls"
         :class="[{ 'title-no-drag': titleBarStyle === 'custom' }]"
       >
+        <icon-tooltip :content="t('titleBar.toggleWideMode')">
+          <button
+            type="button"
+            class="plain-button title-wide-mode-button title-no-drag"
+            :class="{ active: wideMode }"
+            :aria-label="t('titleBar.toggleWideMode')"
+            :aria-pressed="wideMode"
+            @click.stop="toggleWideMode"
+          >
+            <el-icon
+              :size="14"
+              aria-hidden="true"
+            >
+              <Fold v-if="wideMode" />
+              <Expand v-else />
+            </el-icon>
+          </button>
+        </icon-tooltip>
         <icon-tooltip :content="t('titleBar.minimize')">
           <button
             type="button"
@@ -148,6 +187,8 @@ import { useLayoutStore } from '@/store/layout.js'
 import { ref, computed, watch, onMounted, onBeforeUnmount } from 'vue'
 import { storeToRefs } from 'pinia'
 import { minimizePath, restorePath, maximizePath, closePath } from '../../assets/window-controls.js'
+import { Expand, Fold } from '@element-plus/icons-vue'
+import bus from '../../bus'
 import { PATH_SEPARATOR } from '../../config'
 import { isMac as isOsxPlatform } from '@/util'
 import { pathBreadcrumb } from './pathBreadcrumb'
@@ -206,6 +247,11 @@ onMounted(async () => {
 })
 
 const { titleBarStyle } = storeToRefs(preferencesStore)
+const { wideMode } = storeToRefs(preferencesStore)
+
+const toggleWideMode = (): void => {
+  bus.emit('view:toggle-view-entry', 'wideMode')
+}
 const { showTabBar } = storeToRefs(layoutStore)
 
 const paths = computed(() => pathBreadcrumb(props.pathname ?? '', PATH_SEPARATOR))
@@ -324,7 +370,9 @@ img {
   vertical-align: top;
 }
 .title {
-  padding: 0 190px;
+  /* Side padding clears the left toolbar (190px) and the window controls plus
+     the wide-mode toggle (220px), keeping the centered title readable. */
+  padding: 0 220px;
   height: 100%;
   line-height: var(--titleBarHeight);
   font-size: 14px;
@@ -426,8 +474,24 @@ div.title > span > .path > bdi > span {
 /* `.right-toolbar` lays its items out in reverse. The window controls are
    listed minimize → close and laid out forwards, so Tab moves left to right. */
 .window-controls {
-  width: 138px;
+  width: 168px;
   flex-direction: row;
+}
+.title-wide-mode-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: var(--titleBarHeight);
+  color: var(--sideBarColor);
+}
+.title-wide-mode-button:hover,
+.title-wide-mode-button.active {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+.title-wide-mode-button.active {
+  color: var(--highlightThemeColor);
 }
 .frameless-titlebar-button > span {
   position: absolute;
