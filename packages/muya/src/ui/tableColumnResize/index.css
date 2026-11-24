@@ -1,0 +1,40 @@
+.mu-table-column-resize {
+    position: fixed;
+
+    /* Only the handle itself is interactive. */
+    pointer-events: none;
+    inset: 0;
+}
+
+.mu-table-column-resize .handle {
+    position: absolute;
+
+    box-sizing: border-box;
+    width: 10px;
+
+    cursor: col-resize;
+
+    pointer-events: auto;
+}
+
+.mu-table-column-resize .handle::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 4px;
+
+    width: 2px;
+
+    background: var(--theme-color);
+    border-radius: 1px;
+    opacity: 0;
+
+    transition: opacity 0.15s;
+
+    content: '';
+}
+
+.mu-table-column-resize .handle:hover::after,
+.mu-table-column-resize .handle.dragging::after {
+    opacity: 1;
+}

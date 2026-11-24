@@ -1,4 +1,5 @@
 export type { IHeadingFoldState } from './block/folding';
+export type { ITableColumnWidths } from './block/gfm/table/columnWidths';
 export type { IClipboardImageCopy } from './clipboard/image';
 export type { ISerializedHistory } from './history';
 export type { ILocale } from './i18n/types';
@@ -45,6 +46,7 @@ export { ParagraphQuickInsertMenu } from './ui/paragraphQuickInsertMenu';
 export { PreviewToolBar } from './ui/previewToolBar';
 export type { IPreviewDiagramPayload } from './ui/previewToolBar';
 export { default as TableChessboard } from './ui/tableChessboard';
+export { TableColumnResize } from './ui/tableColumnResize';
 export { TableColumnToolbar } from './ui/tableColumnToolbar';
 export { TableDragBar } from './ui/tableDragBar';
 export { TableRowColumMenu } from './ui/tableRowColumMenu';

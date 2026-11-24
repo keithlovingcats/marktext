@@ -1,6 +1,7 @@
 import type Content from './block/base/content';
 import type Parent from './block/base/parent';
 import type { IHeadingFoldState } from './block/folding';
+import type { ITableColumnWidths } from './block/gfm/table/columnWidths';
 import type { Listener, TEventListener } from './event/types';
 import type { ILocale } from './i18n/types';
 import type { IReplaceOption, ISearchOption } from './search/types';
@@ -12,6 +13,7 @@ import type { IMuyaOptions, Nullable } from './types';
 import Format from './block/base/format';
 import { canTurnInto, insertBlockBelowByLabel, insertFrontMatterAtStart, replaceBlockByLabel } from './block/blockTransforms';
 import { getHeadingFoldState, revealBlock, setHeadingFoldState } from './block/folding';
+import { clearRememberedTableWidths, getTableColumnWidths, setTableColumnWidths } from './block/gfm/table/columnWidths';
 import { canConvertGithubAlert, convertGithubAlert } from './block/githubAlerts';
 import { ScrollPage } from './block/scrollPage';
 import emptyStates from './config/emptyStates';
@@ -317,6 +319,17 @@ export class Muya {
             setHeadingFoldState(this.editor.scrollPage, state);
     }
 
+    /** Capture transient table column widths before switching documents. */
+    getTableColumnWidths(): ITableColumnWidths[] {
+        return this.editor.scrollPage ? getTableColumnWidths(this.editor.scrollPage) : [];
+    }
+
+    /** Restore a snapshot only after loading the same document structure. */
+    setTableColumnWidths(state: ITableColumnWidths[]): void {
+        if (this.editor.scrollPage)
+            setTableColumnWidths(this.editor.scrollPage, state);
+    }
+
     undo() {
         if (!this.canMutate)
             return;
@@ -376,6 +389,9 @@ export class Muya {
 
     setContent(content: TState[] | string, autoFocus = false) {
         this.runDocumentUpdate(() => this.editor.setContent(content, autoFocus && !this.isReadOnly));
+        // A new document invalidates remembered table widths: identical
+        // headers elsewhere must not inherit this document's column sizes.
+        clearRememberedTableWidths();
         this._refreshReadingPresentation();
     }
 

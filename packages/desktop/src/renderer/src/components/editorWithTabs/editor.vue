@@ -102,6 +102,7 @@ import {
   PreviewToolBar,
   TableChessboard,
   TableColumnToolbar,
+  TableColumnResize,
   TableDragBar,
   TableRowColumMenu,
   wordCount as muyaWordCount,
@@ -113,7 +114,8 @@ import {
   type IReplaceOption,
   type ISearchOption,
   type ISerializedHistory,
-  type IHeadingFoldState
+  type IHeadingFoldState,
+  type ITableColumnWidths
 } from '@muyajs/core'
 import { getMuyaLocale } from '@/util/muyaLocale'
 import { createMuyaShortcutResolvers } from '@/util/muyaShortcuts'
@@ -286,12 +288,32 @@ const engineHistoryByTab = new Map<string, ISerializedHistory>()
 
 const headingFoldsByTab = new Map<string, { markdown: string; folds: IHeadingFoldState[] }>()
 
-const captureHeadingFolds = (): void => {
+// Both capture helpers accept an already-serialized markdown so a switch can
+// share one getMarkdown() call (a full-document walk) between them.
+const captureHeadingFolds = (markdown?: string): void => {
   if (!editor.value || !renderedDocumentId || !tabs.value.some(tab => tab.id === renderedDocumentId)) return
   headingFoldsByTab.set(renderedDocumentId, {
-    markdown: editor.value.getMarkdown(),
+    markdown: markdown ?? editor.value.getMarkdown(),
     folds: editor.value.getHeadingFoldState()
   })
+}
+
+// Same lifecycle as heading folds: runtime-only view state, captured before a
+// document switch and restored only when the same markdown comes back.
+const tableColumnWidthsByTab = new Map<string, { markdown: string; widths: ITableColumnWidths[] }>()
+
+const captureTableColumnWidths = (markdown?: string): void => {
+  if (!editor.value || !renderedDocumentId || !tabs.value.some(tab => tab.id === renderedDocumentId)) return
+  tableColumnWidthsByTab.set(renderedDocumentId, {
+    markdown: markdown ?? editor.value.getMarkdown(),
+    widths: editor.value.getTableColumnWidths()
+  })
+}
+
+const captureRuntimeViewState = (): void => {
+  const markdown = editor.value?.getMarkdown()
+  captureHeadingFolds(markdown)
+  captureTableColumnWidths(markdown)
 }
 
 // Capture the WYSIWYG caret before source mode moves DOM focus into CodeMirror.
@@ -326,6 +348,9 @@ const pruneClosedTabState = (liveTabIds: Set<string>): void => {
   }
   for (const id of headingFoldsByTab.keys()) {
     if (!liveTabIds.has(id)) headingFoldsByTab.delete(id)
+  }
+  for (const id of tableColumnWidthsByTab.keys()) {
+    if (!liveTabIds.has(id)) tableColumnWidthsByTab.delete(id)
   }
 }
 
@@ -1461,7 +1486,7 @@ interface FileLoadedPayload {
 const setMarkdownToEditor = (payload: unknown) => {
   const { id, markdown: newMarkdown, cursor: newCursor } = (payload ?? {}) as FileLoadedPayload
   if (editor.value) {
-    captureHeadingFolds()
+    captureRuntimeViewState()
     // `setContent` resets the document and clears the undo history; only set a
     // cursor afterwards (a freshly-opened file has no history to restore).
     editor.value.setContent(newMarkdown ?? '')
@@ -1519,7 +1544,7 @@ const handleFileChange = (payload: unknown) => {
   if (!container) return
 
   if (typeof newMarkdown === 'string') {
-    captureHeadingFolds()
+    captureRuntimeViewState()
     // Returning from source-code mode: the WYSIWYG engine is never unmounted
     // while source mode is up (index.vue overlays it via `v-if`), so it still
     // holds the PRE-source-mode document and undo history. Record the bulk
@@ -1598,10 +1623,16 @@ const handleFileChange = (payload: unknown) => {
       if (id) {
         getSyntheticHistory(id, editor.value.getMarkdown())
       }
+      // One serialization shared by both restore checks below.
+      const currentMarkdown = editor.value.getMarkdown()
       const savedFolds = id ? headingFoldsByTab.get(id) : undefined
       // Paths are valid only for the captured document, including after source edits or disk reloads.
-      if (savedFolds?.markdown === editor.value.getMarkdown()) {
+      if (savedFolds?.markdown === currentMarkdown) {
         editor.value.setHeadingFoldState(savedFolds.folds)
+      }
+      const savedWidths = id ? tableColumnWidthsByTab.get(id) : undefined
+      if (savedWidths?.markdown === currentMarkdown) {
+        editor.value.setTableColumnWidths(savedWidths.widths)
       }
     }
   } else if (newCursor) {
@@ -1738,6 +1769,7 @@ onMounted(() => {
   Muya.use(FootnoteTool)
   Muya.use(TableColumnToolbar)
   Muya.use(TableDragBar)
+  Muya.use(TableColumnResize)
   Muya.use(TableRowColumMenu)
 
   const options: Partial<IMuyaOptions> = {
@@ -2182,5 +2214,18 @@ onBeforeUnmount(() => {
 .typewriter .editor-component {
   padding-top: calc(50vh - 136px);
   padding-bottom: calc(50vh - 54px);
+}
+
+/* Wide mode: lift the content-column width cap so the editor column fills the
+   viewport. Resolves at both variable consumers — muya's .mu-container and the
+   source-mode CodeMirror — where `max-width: var(--x, 800px)` becomes
+   `max-width: none`. The container's own 74/50px padding remains as the small
+   side margin. Print keeps the capped layout, matching the themes, which wrap
+   their variable overrides in the same media query. */
+@media not print {
+  .document-body.wide {
+    --editor-area-width: none;
+    --editorAreaWidth: none;
+  }
 }
 </style>

@@ -22,6 +22,10 @@ class Table extends Parent {
 
     static override blockName = 'table';
 
+    // Runtime-only UI state — manual column widths are a visual concern and
+    // never serialized to markdown (see `getState`, which omits them).
+    columnWidths: Array<number | null> | null = null;
+
     static create(muya: Muya, state: ITableState) {
         const table = new Table(muya);
 
@@ -161,6 +165,11 @@ class Table extends Parent {
         const tableInner = this.firstChild as TableInner;
         let firstCellInNewColumn: Nullable<TableBodyCell> = null;
 
+        // Keep the runtime column-width list index-aligned with the new
+        // column order; the resize UI re-applies it to the colgroup later.
+        if (this.columnWidths)
+            this.columnWidths.splice(offset, 0, null);
+
         tableInner.forEach((row) => {
             const state = {
                 name: 'table.cell',
@@ -221,6 +230,11 @@ class Table extends Parent {
         const neighbourCell
             = (targetCellInFirstRow?.next as TableBodyCell | null)
                 ?? (targetCellInFirstRow?.prev as TableBodyCell | null);
+
+        // Keep the runtime column-width list index-aligned with the remaining
+        // columns; the resize UI re-applies it to the colgroup later.
+        if (this.columnWidths)
+            this.columnWidths.splice(offset, 1);
 
         table.forEach((row) => {
             const cell = (row as TableRow).find(offset);

@@ -96,16 +96,32 @@ export class TableColumnToolbar extends BaseFloat {
                 return;
 
             const bellowEles = [...document.elementsFromPoint(x, y + OFFSET)];
-            const hasTableCell = (eles: Element[]) => {
-                return eles.some(
+            const findTableCell = (elements: Element[]) => {
+                return elements.find(
                     ele =>
                         ele[BLOCK_DOM_PROPERTY]
                         && this.muya.domNode.contains(ele)
                         && ele[BLOCK_DOM_PROPERTY].blockName === 'table.cell',
                 );
             };
+            const hasTableCell = (elements: Element[]) => !!findTableCell(elements);
 
-            if (!hasTableCell(eles) && hasTableCell(bellowEles)) {
+            // Pointing straight at the header row anchors the tools to that
+            // column — the top-edge strip below is too easy to miss, and body
+            // rows have no column semantics.
+            const currentCell = findTableCell(eles);
+            if (currentCell) {
+                const cellBlock = currentCell[BLOCK_DOM_PROPERTY] as CellBlock;
+                if (cellBlock.rowOffset === 0) {
+                    this._block = cellBlock;
+                    this.show(currentCell);
+                    this.render();
+                }
+                else {
+                    this.hide();
+                }
+            }
+            else if (hasTableCell(bellowEles)) {
                 const tableCellEle = bellowEles.find(
                     ele =>
                         ele[BLOCK_DOM_PROPERTY]
