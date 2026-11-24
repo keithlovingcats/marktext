@@ -332,7 +332,7 @@ export const useProjectStore = defineStore('project', () => {
         }
         break
       case 'addDir':
-        addDirectory(root.tree, change)
+        addDirectory(root.tree, change, String(preferencesStore.fileSortOrder))
         break
       case 'unlinkDir':
         unlinkDirectory(root.tree, change)

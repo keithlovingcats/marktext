@@ -9,6 +9,56 @@
       class="sidebar-header"
     >
       <span class="sidebar-title">{{ t('sideBar.icons.files') }}</span>
+      <el-popover
+        trigger="click"
+        placement="bottom-end"
+        :width="230"
+        popper-class="sidebar-sort-popover"
+      >
+        <template #reference>
+          <button
+            type="button"
+            class="plain-button sort-button"
+            :aria-label="t('sideBar.icons.sort')"
+          >
+            <Sort aria-hidden="true" />
+          </button>
+        </template>
+        <div class="sort-section">
+          <span class="sort-section-label">{{ t('preferences.general.sidebar.fileSortBy.title') }}</span>
+          <el-select
+            :model-value="fileSortBy"
+            size="small"
+            popper-class="pref-dropdown"
+            :aria-label="t('preferences.general.sidebar.fileSortBy.title')"
+            @update:model-value="setFileSortBy"
+          >
+            <el-option
+              v-for="option in sortByOptions"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </el-select>
+        </div>
+        <div class="sort-section">
+          <span class="sort-section-label">{{ t('preferences.general.sidebar.fileSortOrder.title') }}</span>
+          <el-select
+            :model-value="fileSortOrder"
+            size="small"
+            popper-class="pref-dropdown"
+            :aria-label="t('preferences.general.sidebar.fileSortOrder.title')"
+            @update:model-value="setFileSortOrder"
+          >
+            <el-option
+              v-for="option in sortOrderOptions"
+              :key="option.value"
+              :label="option.label"
+              :value="option.value"
+            />
+          </el-select>
+        </div>
+      </el-popover>
       <icon-tooltip :content="t('sideBar.icons.search')">
         <button
           ref="searchButton"
@@ -66,11 +116,13 @@ import { useLayoutStore } from '@/store/layout'
 import { useProjectStore } from '@/store/project'
 import { useEditorStore } from '@/store/editor'
 
-import { Search, Setting, Plus } from '@element-plus/icons-vue'
+import { Search, Setting, Plus, Sort } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import Tree from './tree.vue'
 import SideBarSearch from './search.vue'
 import IconTooltip from '@/components/iconTooltip/index.vue'
+import { usePreferencesStore } from '@/store/preferences'
+import { getFileSortByOptions, getFileSortOrderOptions } from '@/prefComponents/general/config'
 import { storeToRefs } from 'pinia'
 
 const { t } = useI18n()
@@ -78,6 +130,20 @@ const searchButton = ref<HTMLButtonElement | null>(null)
 const layoutStore = useLayoutStore()
 const projectStore = useProjectStore()
 const editorStore = useEditorStore()
+const preferencesStore = usePreferencesStore()
+
+const { fileSortBy, fileSortOrder } = storeToRefs(preferencesStore)
+
+const sortByOptions = computed(() => getFileSortByOptions())
+const sortOrderOptions = computed(() => getFileSortOrderOptions(String(fileSortBy.value)))
+
+const setFileSortBy = (value: string): void => {
+  preferencesStore.SET_SINGLE_PREFERENCE({ type: 'fileSortBy', value })
+}
+
+const setFileSortOrder = (value: string): void => {
+  preferencesStore.SET_SINGLE_PREFERENCE({ type: 'fileSortOrder', value })
+}
 
 const dragBar = ref<HTMLDivElement | null>(null)
 
@@ -225,5 +291,37 @@ const returnToFiles = (restoreFocus = true): void => {
 
 .drag-bar:hover {
   border-right: 2px solid var(--iconColor);
+}
+</style>
+
+<style>
+/* Not scoped: the popover teleports to body (see documentStatistics.vue). */
+.sidebar-sort-popover.el-popover.el-popper {
+  padding: 12px;
+  border: 1px solid var(--floatBorderColor);
+  border-radius: 8px;
+  background: var(--floatBgColor);
+  box-shadow: var(--floatShadow);
+  color: var(--editorColor);
+}
+
+.sidebar-sort-popover .sort-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-sort-popover .sort-section + .sort-section {
+  margin-top: 10px;
+}
+
+.sidebar-sort-popover .sort-section-label {
+  font-size: 12px;
+  color: var(--editorColor);
+  opacity: 0.6;
+}
+
+.sidebar-sort-popover .el-select {
+  width: 100%;
 }
 </style>

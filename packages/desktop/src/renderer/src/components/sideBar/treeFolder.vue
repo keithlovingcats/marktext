@@ -33,14 +33,15 @@
       >{{ folder.name }}</span>
     </div>
     <div
-      v-if="!isCollapsed"
+      v-if="!isCollapsed || !!filterText"
       class="folder-contents"
     >
       <tree-folder
-        v-for="childFolder of folder.folders"
+        v-for="childFolder of visibleFolders"
         :key="childFolder.id"
         :folder="childFolder"
         :depth="depth + 1"
+        :filter-text="filterText"
       />
       <input
         v-if="createCache.dirname === folder.pathname"
@@ -52,7 +53,7 @@
         @keypress.enter="handleInputEnter"
       >
       <File
-        v-for="file of folder.files"
+        v-for="file of visibleFiles"
         :key="file.id"
         :file="file"
         :depth="depth + 1"
@@ -70,11 +71,13 @@ import bus from '../../bus'
 import File from './treeFile.vue'
 import { ArrowRight } from '@element-plus/icons-vue'
 import type { TreeFolderNode } from './types'
+import { filterFiles, filterFolders } from './treeFilter'
 import { useTreeRow } from './rowRegistry'
 
 const props = defineProps<{
   folder: TreeFolderNode
   depth: number
+  filterText?: string
 }>()
 
 const projectStore = useProjectStore()
@@ -92,6 +95,11 @@ const isCollapsed = computed<boolean>({
     projectStore.SET_FOLDER_COLLAPSED(props.folder, value)
   }
 })
+
+// Filtering happens over the same node references — collapse state, rename
+// and context-menu actions keep working against the store's tree.
+const visibleFolders = computed(() => filterFolders(props.folder.folders, props.filterText ?? ''))
+const visibleFiles = computed(() => filterFiles(props.folder.files, props.filterText ?? ''))
 
 const { renameCache } = storeToRefs(projectStore)
 const { createCache } = storeToRefs(projectStore)

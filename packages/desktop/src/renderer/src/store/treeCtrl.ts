@@ -63,6 +63,14 @@ const makeFileComparator = (sortBy: string, sortOrder: string) =>
     return byName !== 0 ? byName : a.pathname.localeCompare(b.pathname)
   }
 
+// Folders always sort by name — they carry no timestamps — but follow the
+// order direction so a descending file view does not split the layout.
+const makeFolderComparator = (sortOrder: string) =>
+  (a: TreeFolder, b: TreeFolder): number => {
+    const result = naturalCompare(a.name, b.name)
+    return sortOrder === 'desc' ? -result : result
+  }
+
 const getSubdirectoriesFromRoot = (rootPath: string, pathname: string): string[] => {
   if (!window.path.isAbsolute(pathname)) {
     throw new Error('Invalid path!')
@@ -93,7 +101,10 @@ export const addFile = (tree: TreeFolder, file: AddFileInput, sortBy: string = '
         folders: [],
         files: []
       }
-      const idx = currentSubFolders.findIndex((f) => naturalCompare(f.name, directoryName) > 0)
+      // The comparator would narrow poorly inside the callback, so apply the
+      // order direction to the name comparison directly.
+      const direction = sortOrder === 'desc' ? -1 : 1
+      const idx = currentSubFolders.findIndex((f) => naturalCompare(f.name, directoryName) * direction > 0)
       if (idx !== -1) {
         currentSubFolders.splice(idx, 0, childFolder)
       } else {
@@ -128,7 +139,7 @@ export const addFile = (tree: TreeFolder, file: AddFileInput, sortBy: string = '
   }
 }
 
-export const addDirectory = (tree: TreeFolder, dir: { pathname: string }): void => {
+export const addDirectory = (tree: TreeFolder, dir: { pathname: string }, sortOrder: string = 'asc'): void => {
   const subDirectories = getSubdirectoriesFromRoot(tree.pathname, dir.pathname)
 
   let currentPath = tree.pathname
@@ -147,7 +158,8 @@ export const addDirectory = (tree: TreeFolder, dir: { pathname: string }): void 
         folders: [],
         files: []
       }
-      const idx = currentSubFolders.findIndex((f) => naturalCompare(f.name, directoryName) > 0)
+      const direction = sortOrder === 'desc' ? -1 : 1
+      const idx = currentSubFolders.findIndex((f) => naturalCompare(f.name, directoryName) * direction > 0)
       if (idx !== -1) {
         currentSubFolders.splice(idx, 0, childFolder)
       } else {
@@ -231,7 +243,7 @@ export const updateFileMtime = (
 
 export const resortTree = (tree: TreeFolder, sortBy: string, sortOrder: string): void => {
   tree.files.sort(makeFileComparator(sortBy, sortOrder))
-  tree.folders.sort((a, b) => naturalCompare(a.name, b.name))
+  tree.folders.sort(makeFolderComparator(sortOrder))
   for (const folder of tree.folders) {
     resortTree(folder, sortBy, sortOrder)
   }

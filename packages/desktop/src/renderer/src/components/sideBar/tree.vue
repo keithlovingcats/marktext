@@ -61,7 +61,7 @@
       >
         <transition-group name="list">
           <opened-file
-            v-for="tab of tabs"
+            v-for="tab of sortedTabs"
             :key="tab.id"
             :file="tab"
           />
@@ -85,6 +85,17 @@
         @lostpointercapture="handleResizeEnd"
         @keydown="handleResizeKeydown"
       />
+    </div>
+
+    <div class="tree-filter">
+      <input
+        v-model="filterText"
+        type="text"
+        class="tree-filter-input input-focus-border"
+        :placeholder="t('sideBar.tree.filterPlaceholder')"
+        :aria-label="t('sideBar.tree.filterPlaceholder')"
+        @keydown.esc.stop="filterText = ''"
+      >
     </div>
 
     <div
@@ -127,7 +138,7 @@
           <span class="text-overflow">{{ projectStore.ROOT_LABEL(root) }}</span>
         </div>
         <div
-          v-show="!root.tree.isCollapsed"
+          v-show="!root.tree.isCollapsed || !!filterText"
           class="tree-contents"
         >
           <div
@@ -144,10 +155,11 @@
             }}
           </div>
           <folder
-            v-for="folder of root.tree.folders"
+            v-for="folder of visibleRootFolders(root)"
             :key="folder.id"
             :folder="folder"
             :depth="depth"
+            :filter-text="filterText"
           />
           <input
             v-if="createCacheDirname === root.pathname"
@@ -163,7 +175,7 @@
             @keypress.enter="handleInputEnter"
           >
           <file
-            v-for="file of root.tree.files"
+            v-for="file of visibleRootFiles(root)"
             :key="file.id"
             :file="file"
             :depth="depth"
@@ -218,8 +230,8 @@ import { usePreferencesStore } from '@/store/preferences'
 import Folder from './treeFolder.vue'
 import File from './treeFile.vue'
 import OpenedFile from './treeOpenedTab.vue'
+import { filterFiles, filterFolders } from './treeFilter'
 import { MIN_VISIBLE_ROWS, useOpenedFilesResize } from './useOpenedFilesResize'
-import { useTabReorder } from '../useTabReorder'
 import { useTreeDragDrop } from './useTreeDragDrop'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 import bus from '../../bus'
@@ -278,6 +290,22 @@ const createCacheDirname = computed<string | undefined>(() => {
 
 const tabCount = computed(() => props.tabs?.length ?? 0)
 
+// Live file-name filter for the tree. Filtering only narrows the rendered
+// lists; the store's tree (collapse state, rename targets) is untouched.
+const filterText = ref('')
+const visibleRootFolders = (root: RootView) => filterFolders(root.tree.folders, filterText.value)
+const visibleRootFiles = (root: RootView) => filterFiles(root.tree.files, filterText.value)
+
+// MRU ordering for the opened-files panel. The store's `tabs` array is also
+// the top tab-bar order and its drag-reorder target, so only this view sorts;
+// unknown stamps (restored session tabs) keep their original relative order.
+const sortedTabs = computed<TabDescriptor[]>(() => {
+  const stamps = editorStore.tabLastOpenedAt
+  return [...(props.tabs ?? [])].sort(
+    (a, b) => (stamps[b.id] ?? 0) - (stamps[a.id] ?? 0)
+  )
+})
+
 const {
   treeView,
   openedFilesList,
@@ -307,7 +335,9 @@ const {
   }
 )
 
-useTabReorder(openedFilesList, openedFilesList, 'vertical')
+// No drag reorder here: the panel is MRU-sorted (`sortedTabs`), so a manual
+// order would be overwritten by the next tab switch anyway. The top tab bar
+// keeps its own drag-reorder against the store's `tabs` order.
 
 const saveAll = (isClose: boolean): void => {
   editorStore.ASK_FOR_SAVE_ALL(isClose)
@@ -578,6 +608,22 @@ watch(
   { flush: 'post' }
 )
 
+// The opened-files list caps its height, so an activated entry can still sit
+// below the fold; keep it scrolled into view instead of looking like it never
+// appeared.
+watch(
+  () => [editorStore.currentFile?.id, layoutStore.showSideBar && layoutStore.rightColumn === 'files'] as const,
+  ([, visible]) => {
+    if (!visible) return
+    void nextTick(() => {
+      openedFilesList.value
+        ?.querySelector('.opened-file.active')
+        ?.scrollIntoView({ block: 'nearest' })
+    })
+  },
+  { flush: 'post' }
+)
+
 onMounted(() => {
   bus.on('SIDEBAR::focus-root', focusRoot)
   bus.on('SIDEBAR::show-new-input', handleInputFocus)
@@ -681,6 +727,25 @@ onUnmounted(() => {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
+}
+.tree-filter {
+  flex-shrink: 0;
+  padding: 0 8px 6px;
+}
+.tree-filter-input {
+  width: 100%;
+  height: 26px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border: 1px solid var(--floatBorderColor);
+  border-radius: 4px;
+  background: var(--inputBgColor);
+  color: var(--sideBarColor);
+  font-size: 13px;
+  outline: none;
+}
+.tree-filter-input:focus {
+  outline: none;
 }
 .default-cursor {
   cursor: pointer;

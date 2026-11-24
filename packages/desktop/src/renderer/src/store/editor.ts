@@ -131,6 +131,9 @@ export interface EditorState {
   currentFile: IFileState | null
   tabs: IFileState[]
   tabIdToIndex: Record<string, number>
+  // Sidebar MRU ordering for the opened-files panel; runtime-only (not part
+  // of the session document state, so it resets on restart).
+  tabLastOpenedAt: Record<string, number>
   listToc: TocItem[]
   toc: TocTreeNode[]
   // Heading the cursor is inside, for the TOC highlight; null above the first.
@@ -156,6 +159,7 @@ export const useEditorStore = defineStore('editor', {
     currentFile: null,
     tabs: [],
     tabIdToIndex: {},
+    tabLastOpenedAt: {},
     listToc: [], // Used for equal check and for searching for the correct github-slug to jump to
     toc: [],
     activeHeadingSlug: null,
@@ -677,6 +681,7 @@ export const useEditorStore = defineStore('editor', {
           this.tabs.push(currentFile)
           this.updateTabIdToIndex()
         }
+        this.tabLastOpenedAt[currentFile.id] = Date.now()
 
         bus.emit('file-changed', {
           id,
