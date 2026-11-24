@@ -186,6 +186,10 @@ const startTextSearch = (
   let pendingDirs = directories.length
   let finished = false
   const errors: string[] = []
+  // Context lines are only emitted by rg when -B/-A are set; zero limits keep
+  // the context branch below a no-op with no extra events to handle.
+  const leadingLimit = options.leadingContextLineCount ?? 0
+  const trailingLimit = options.trailingContextLineCount ?? 0
 
   const finishIfDone = (err?: unknown): void => {
     if (finished) return
@@ -244,7 +248,11 @@ const startTextSearch = (
     if (options.leadingContextLineCount) { args.push('--before-context', String(options.leadingContextLineCount)) }
     if (options.trailingContextLineCount) { args.push('--after-context', String(options.trailingContextLineCount)) }
     for (const inclusion of prepareGlobs(options.inclusions, directoryPath)) { args.push('--iglob', inclusion) }
-    for (const exclusion of prepareGlobs(options.exclusions, directoryPath)) { args.push('--iglob', '!' + exclusion) }
+    // VCS metadata is noise for users and its large object trees slow every
+    // search down; excluded unconditionally, independent of user search
+    // preferences (matters once `--hidden`/`--no-ignore` are active).
+    const exclusions = ['.git', ...(options.exclusions || [])]
+    for (const exclusion of prepareGlobs(exclusions, directoryPath)) { args.push('--iglob', '!' + exclusion) }
     args.push('--')
     if (textPattern) args.push(textPattern)
     args.push(directoryPath)
@@ -311,10 +319,11 @@ const startTextSearch = (
             const trailingContextLines: unknown[] = []
             pendingTrailingContexts.add(trailingContextLines)
             processUnicodeMatch(message.data)
+            const matchLineText = getText(message.data.lines)
             for (const submatch of message.data.submatches) {
               const { lineText, range } = processSubmatch(
                 submatch,
-                getText(message.data.lines),
+                matchLineText,
                 message.data.line_number - 1
               )
               pendingEvent?.matches.push({
@@ -324,6 +333,28 @@ const startTextSearch = (
                 leadingContextLines: [...pendingLeadingContext],
                 trailingContextLines
               })
+            }
+            // This match's own line is the closest leading context candidate
+            // for a directly following match.
+            pendingLeadingContext = [cleanResultLine({ text: matchLineText })]
+          } else if (message.type === 'context') {
+            // One context line leads the NEXT match and trails EVERY match
+            // already registered in this file section. rg caps the line
+            // counts via -B/-A; the guards below only handle overlapping
+            // match ranges where rg keeps a single shared section.
+            const lineText = cleanResultLine(message.data.lines)
+            if (pendingEvent) {
+              pendingLeadingContext.push(lineText)
+              if (pendingLeadingContext.length > leadingLimit) pendingLeadingContext.shift()
+              for (const arr of pendingTrailingContexts) {
+                if (arr.length < trailingLimit) arr.push(lineText)
+              }
+              // Evict full arrays so dense files stay O(active) per line
+              // instead of O(matches) — only recent matches can still grow.
+              if (trailingLimit > 0)
+                pendingTrailingContexts = new Set(
+                  [...pendingTrailingContexts].filter(arr => arr.length < trailingLimit)
+                )
             }
           } else if (message.type === 'end') {
             pendingPaths++

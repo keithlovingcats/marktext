@@ -34,6 +34,11 @@ export type SearchRange = [[number, number], [number, number]]
 export interface SearchMatch {
   lineText: string
   range: SearchRange
+  /** Matched text only; already on the wire, previously untyped. */
+  matchText?: string
+  /** Surrounding lines, present when context line counts are requested. */
+  leadingContextLines?: string[]
+  trailingContextLines?: string[]
 }
 
 export interface SearchResult {

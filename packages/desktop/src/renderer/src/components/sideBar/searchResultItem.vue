@@ -32,21 +32,40 @@
       class="matches"
     >
       <ul>
-        <li
+        <template
           v-for="(searchMatch, index) of getMatches"
           :key="index"
-          class="text-overflow"
-          :title="searchMatch.lineText"
-          @click="handleSearchResultClick(searchMatch)"
         >
-          <span>{{
-            ellipsisText(searchMatch.lineText.substring(0, searchMatch.range[0][1]))
-          }}</span>
-          <span class="highlight">{{
-            searchMatch.lineText.substring(searchMatch.range[0][1], searchMatch.range[1][1])
-          }}</span>
-          <span>{{ searchMatch.lineText.substring(searchMatch.range[1][1]) }}</span>
-        </li>
+          <li
+            v-for="(line, ctxIndex) of searchMatch.leadingContextLines"
+            :key="`${index}-lead-${ctxIndex}`"
+            class="context-line text-overflow"
+            :title="line"
+          >
+            {{ line }}
+          </li>
+          <li
+            class="text-overflow"
+            :title="searchMatch.lineText"
+            @click="handleSearchResultClick(searchMatch)"
+          >
+            <span>{{
+              ellipsisText(searchMatch.lineText.substring(0, searchMatch.range[0][1]))
+            }}</span>
+            <span class="highlight">{{
+              searchMatch.lineText.substring(searchMatch.range[0][1], searchMatch.range[1][1])
+            }}</span>
+            <span>{{ searchMatch.lineText.substring(searchMatch.range[1][1]) }}</span>
+          </li>
+          <li
+            v-for="(line, ctxIndex) of searchMatch.trailingContextLines"
+            :key="`${index}-trail-${ctxIndex}`"
+            class="context-line text-overflow"
+            :title="line"
+          >
+            {{ line }}
+          </li>
+        </template>
       </ul>
       <div v-if="!allMatchesShown">
         <div
@@ -214,6 +233,20 @@ const handleSearchResultClick = (searchMatch: SearchMatch): void => {
 }
 .search-result-item .matches ul li:hover {
   background: var(--sideBarItemHoverBgColor);
+}
+/* Plain text rows (no inline spans), so they need their own font size back
+   from the font-size: 0 trick above and must not look clickable. */
+.search-result-item .matches ul li.context-line {
+  padding: 1px 16px;
+  padding-right: 0;
+  cursor: default;
+  font-size: 13px;
+  white-space: pre;
+  color: var(--sideBarTextColor);
+  opacity: 0.55;
+}
+.search-result-item .matches ul li.context-line:hover {
+  background: none;
 }
 .search-result-item .matches ul li span {
   font-size: 13px;

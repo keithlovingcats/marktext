@@ -1,4 +1,4 @@
-Icons are copied from https://github.com/atom/find-and-replace/blob/aea59a5aed11940d8a4f14aa8a13cf656d41e19c/lib/find-view.js#L112 under MIT license:
+iconCase.svg, iconRegex.svg and iconWord.svg are copied from https://github.com/atom/find-and-replace/blob/aea59a5aed11940d8a4f14aa8a13cf656d41e19c/lib/find-view.js#L112 under MIT license:
 
 Copyright (c) 2014 GitHub Inc.
 
@@ -20,3 +20,6 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
 LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+iconHidden.svg and iconIgnore.svg are original works for MarkText,
+licensed under the project's MIT license.

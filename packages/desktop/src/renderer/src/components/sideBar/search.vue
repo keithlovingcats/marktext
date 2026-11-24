@@ -63,8 +63,59 @@
               <FindRegexIcon aria-hidden="true" />
             </button>
           </icon-tooltip>
+          <icon-tooltip :content="t('search.includeIgnored')">
+            <button
+              type="button"
+              class="plain-button is-include-ignored"
+              :class="{ active: searchNoIgnore }"
+              :aria-label="t('search.includeIgnored')"
+              :aria-pressed="searchNoIgnore"
+              @click.stop="includeIgnoredClicked()"
+            >
+              <FindIgnoreIcon aria-hidden="true" />
+            </button>
+          </icon-tooltip>
+          <icon-tooltip :content="t('search.includeHidden')">
+            <button
+              type="button"
+              class="plain-button is-include-hidden"
+              :class="{ active: searchIncludeHidden }"
+              :aria-label="t('search.includeHidden')"
+              :aria-pressed="searchIncludeHidden"
+              @click.stop="includeHiddenClicked()"
+            >
+              <FindHiddenIcon aria-hidden="true" />
+            </button>
+          </icon-tooltip>
         </div>
       </div>
+    </div>
+
+    <div class="replace-row">
+      <input
+        v-model="replaceValue"
+        type="text"
+        class="replace-input input-focus-border"
+        :placeholder="t('search.replacementPlaceholder')"
+        :aria-label="t('search.replacementPlaceholder')"
+        @keydown.esc.stop="replaceValue = ''"
+      >
+      <icon-tooltip :content="t('search.replaceAll')">
+        <button
+          type="button"
+          class="plain-button replace-all-button"
+          :aria-label="t('search.replaceAll')"
+          :disabled="!canReplace"
+          @click.stop="replaceAll"
+        >
+          <el-icon
+            :size="14"
+            aria-hidden="true"
+          >
+            <ReplaceIcon />
+          </el-icon>
+        </button>
+      </icon-tooltip>
     </div>
 
     <div
@@ -144,17 +195,21 @@
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue'
 import { useLayoutStore } from '@/store/layout'
 import { useProjectStore } from '@/store/project'
-import { useEditorStore } from '@/store/editor'
+import { useEditorStore, getSessionActions } from '@/store/editor'
 import { usePreferencesStore } from '@/store/preferences'
 import { storeToRefs } from 'pinia'
 import bus from '../../bus'
 import log from 'electron-log'
+import notice from '../../services/notification'
 import SearchResultItem from './searchResultItem.vue'
 import RipgrepDirectorySearcher from '../../node/ripgrepSearcher'
 import FindCaseIcon from '@/assets/icons/searchIcons/iconCase.svg'
 import FindWordIcon from '@/assets/icons/searchIcons/iconWord.svg'
 import FindRegexIcon from '@/assets/icons/searchIcons/iconRegex.svg'
-import { Back as BackIcon, VideoPause } from '@element-plus/icons-vue'
+import FindIgnoreIcon from '@/assets/icons/searchIcons/iconIgnore.svg'
+import FindHiddenIcon from '@/assets/icons/searchIcons/iconHidden.svg'
+import { Back as BackIcon, EditPen as ReplaceIcon, VideoPause } from '@element-plus/icons-vue'
+import { ElMessageBox } from 'element-plus'
 import { useI18n } from 'vue-i18n'
 import IconTooltip from '@/components/iconTooltip/index.vue'
 import type { SearchResult } from './types'
@@ -178,7 +233,96 @@ const searchErrorString = ref('')
 const isCaseSensitive = ref(false)
 const isWholeWord = ref(false)
 const isRegexp = ref(false)
+const replaceValue = ref('')
 const searchEl = ref<HTMLInputElement | null>(null)
+
+// Same match options as the search itself, so what gets replaced matches the
+// result list. `m` aligns ^/$ with rg's per-line matching. Rust-only regex
+// constructs (look-around, [[:class:]]) still diverge or throw — the invalid
+// pattern is then reported instead of replacing.
+const buildReplaceRegExp = (): RegExp | null => {
+  const pattern = isRegexp.value
+    ? keyword.value
+    : keyword.value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const wrapped = isWholeWord.value ? `\\b(?:${pattern})\\b` : pattern
+  try {
+    return new RegExp(wrapped, `gm${isCaseSensitive.value ? '' : 'i'}`)
+  } catch {
+    return null
+  }
+}
+
+// Partial or capped results must not back a project-wide replace.
+const canReplace = computed(
+  () =>
+    !!keyword.value &&
+    searchResult.value.length > 0 &&
+    !searchErrorString.value &&
+    !searcherRunning.value
+)
+
+const replaceAll = async(): Promise<void> => {
+  if (!canReplace.value) return
+  const regex = buildReplaceRegExp()
+  if (!regex) {
+    searchErrorString.value = t('search.invalidRegex', { pattern: keyword.value })
+    return
+  }
+
+  let matchCount = 0
+  for (const item of searchResult.value) matchCount += item.matches.length
+  const fileCount = searchResult.value.length
+
+  // A modal dialog: this rewrites files on disk, so a toast whose whole body
+  // is clickable (the notification service's confirm) is not safe here.
+  const confirmed = await ElMessageBox.confirm(
+    t('sideBar.search.replaceConfirmMessage', { fileCount, matchCount }),
+    t('sideBar.search.replaceConfirmTitle'),
+    { type: 'warning', cancelButtonText: t('common.cancel'), confirmButtonText: t('search.replaceAll') }
+  ).then(() => true).catch(() => false)
+  if (!confirmed) return
+
+  let replacedFiles = 0
+  let replacedMatches = 0
+  // Serial on purpose: bounded work, and parallel writes would race the
+  // watcher's change events for already-open tabs.
+  for (const item of searchResult.value) {
+    try {
+      // An open tab with unsaved edits would either clobber these writes on
+      // its next save or lose the edits in the conflict reload; flush first.
+      const openTab = editorStore.tabs.find(file => window.fileUtils.isSamePathSync(file.pathname, item.filePath))
+      if (openTab && !openTab.isSaved) {
+        const result = await getSessionActions()?.save(openTab.id)
+        if (result?.status !== 'saved') continue
+      }
+
+      const content = await window.fileUtils.readFile(item.filePath, 'utf8')
+      if (typeof content !== 'string') continue
+      regex.lastIndex = 0
+      const matches = content.matchAll(regex)
+      let count = 0
+      for (const _match of matches) count++
+      if (!count) continue
+      // Non-regex replacements must insert the literal text: a plain string
+      // second argument would expand $&, $', $1… and corrupt the file.
+      const updated = isRegexp.value
+        ? content.replace(regex, replaceValue.value)
+        : content.replace(regex, () => replaceValue.value)
+      await window.fileUtils.writeFile(item.filePath, updated)
+      replacedFiles++
+      replacedMatches += count
+    } catch (err) {
+      log.error('Failed to replace in file:', item.filePath, err)
+    }
+  }
+
+  void notice.notify({
+    title: t('sideBar.search.replaceConfirmTitle'),
+    type: 'primary',
+    message: t('sideBar.search.replaceDone', { fileCount: replacedFiles, matchCount: replacedMatches })
+  })
+  search()
+}
 
 const { showSideBar } = storeToRefs(layoutStore)
 const { currentFile } = storeToRefs(editorStore)
@@ -265,6 +409,11 @@ const search = (): void => {
     isWholeWord: isWholeWord.value,
     isRegexp: isRegexp.value,
 
+    // Two lines of context on each side let users judge a match without
+    // opening the file; rg only emits context events when these are set.
+    leadingContextLineCount: 2,
+    trailingContextLineCount: 2,
+
     exclusions: searchExclusions.value,
     maxFileSize: searchMaxFileSize.value || null,
     includeHidden: searchIncludeHidden.value,
@@ -334,6 +483,19 @@ const regexpClicked = (): void => {
   search()
 }
 
+// Unlike the three query options above, these two filters are persisted
+// preferences (searchNoIgnore / searchIncludeHidden) consumed by `search()`
+// through the preferences store.
+const includeIgnoredClicked = (): void => {
+  preferencesStore.SET_SINGLE_PREFERENCE({ type: 'searchNoIgnore', value: !searchNoIgnore.value })
+  search()
+}
+
+const includeHiddenClicked = (): void => {
+  preferencesStore.SET_SINGLE_PREFERENCE({ type: 'searchIncludeHidden', value: !searchIncludeHidden.value })
+  search()
+}
+
 let searchCancelTimer: ReturnType<typeof setTimeout> | null = null
 const startShowSearchCancelAreaTimer = (): void => {
   if (searchCancelTimer) {
@@ -392,6 +554,43 @@ onUnmounted(() => {
   margin: 4px 8px 10px;
   flex-shrink: 0;
   -webkit-app-region: no-drag;
+}
+.replace-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: -6px 8px 10px;
+  flex-shrink: 0;
+}
+.replace-input {
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--floatBorderColor);
+  border-radius: 4px;
+  background: var(--inputBgColor);
+  color: var(--sideBarColor);
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+}
+.replace-all-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  color: var(--sideBarIconColor);
+}
+.replace-all-button:hover:not(:disabled) {
+  background: var(--sideBarItemHoverBgColor);
+}
+.replace-all-button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
 .back-button {
   display: flex;
