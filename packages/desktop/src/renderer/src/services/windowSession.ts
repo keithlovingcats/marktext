@@ -50,6 +50,8 @@ class WindowSession {
   private _interactionEpoch = 0
   private _deferredSelection: string | null = null
   private _queue: Promise<unknown> = Promise.resolve()
+  // Consecutive stale-context checkpoint rejections; see _checkpoint.
+  private _staleStreak = 0
   private readonly _observed = new Map<string, ObservedContent>()
   // Late save/checkpoint replies must not undo newer native resource updates.
   private readonly _serverRevision = new Map<string, number>()
@@ -296,7 +298,8 @@ class WindowSession {
     this._preferences.DISPATCH_EDITOR_VIEW_STATE({
       sourceCode: this._preferences.sourceCode,
       focus: this._preferences.focus,
-      typewriter: this._preferences.typewriter
+      typewriter: this._preferences.typewriter,
+      wideMode: this._preferences.wideMode
     })
     this._initializing = false
     this._pendingRestore = active ? { id: active.id, capture: null } : null
@@ -474,13 +477,27 @@ class WindowSession {
       const sameDocuments =
         documents.length === this._editor.tabs.length &&
         documents.every((document) => this._editor.tabs.some((file) => file.id === document.id))
-      if (
-        sameDocuments &&
-        (result.reason !== 'stale-context' || request.contextToken === this._context.contextToken)
-      )
-        this._failure(new Error(result.reason))
+      // A stale-context rejection normally means the main process replaced
+      // this window's session context (e.g. while adding a folder); the fresh
+      // initialization re-schedules a checkpoint with the new token, so the
+      // dropped request is not an error — reporting it showed a spurious
+      // "unable to save session". Persistently going stale (replacement
+      // never lands) still deserves a warning, hence the streak counter.
+      if (result.reason === 'stale-context') {
+        this._staleStreak++
+        if (this._staleStreak >= 3 && sameDocuments) {
+          this._staleStreak = 0
+          this._failure(new Error(result.reason))
+        }
+      }
+      else {
+        this._staleStreak = 0
+        if (sameDocuments)
+          this._failure(new Error(result.reason))
+      }
       return result
     }
+    this._staleStreak = 0
     for (const document of result.receipt.documents ?? []) {
       const file = this._editor.tabs.find((file) => file.id === document.id)
       const sent = captured.get(document.id)

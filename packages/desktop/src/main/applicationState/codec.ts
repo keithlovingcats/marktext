@@ -89,7 +89,7 @@ const layout = (value: unknown): WindowLayoutState => {
   if (object(value.tabBar) && typeof value.tabBar.visible === 'boolean')
     result.tabBar.visible = value.tabBar.visible
   if (object(value.modes)) {
-    for (const key of ['sourceCode', 'focus', 'typewriter'] as const) {
+    for (const key of ['sourceCode', 'focus', 'typewriter', 'wideMode'] as const) {
       if (typeof value.modes[key] === 'boolean') result.modes[key] = value.modes[key]
     }
   }

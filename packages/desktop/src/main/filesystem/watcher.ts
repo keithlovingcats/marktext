@@ -282,13 +282,23 @@ class Watcher {
 
     const id = getUniqueId()
 
+    // VCS metadata directories are deep, meaningless to users and never hold
+    // markdown, so directory watchers ignore them unconditionally —
+    // independent of the user-configurable `treePathExcludePatterns`. A file
+    // watcher must not apply this: its own root may live inside `.git`
+    // (COMMIT_EDITMSG, MERGE_MSG) and would go completely dead.
+    const alwaysIgnored
+      = type === 'file'
+        ? /(?:^|[/\\])(?:node_modules|(?:.+\.asar))/
+        : /(?:^|[/\\])(?:node_modules|(?:.+\.asar)|\.git(?:$|[/\\]))/
+
     const watcher = chokidar.watch(watchPath, {
       ignored: (pathname: string, fileInfo?: { isDirectory: () => boolean }) => {
         if (!fileInfo) {
-          return /(?:^|[/\\])(?:node_modules|(?:.+\.asar))/.test(pathname)
+          return alwaysIgnored.test(pathname)
         }
 
-        if (/(?:^|[/\\])(?:node_modules|(?:.+\.asar))/.test(pathname)) {
+        if (alwaysIgnored.test(pathname)) {
           return true
         }
 

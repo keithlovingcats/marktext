@@ -9,6 +9,7 @@ import { zoomIn, zoomOut } from './utils'
 import { TITLE_BAR_HEIGHT, editorWinOptions, isLinux, isOsx } from '../config'
 import { showEditorContextMenu } from '../contextMenu/editor'
 import { switchLanguage } from '../spellchecker'
+import { t } from '../i18n'
 import type { TabOptions } from '@shared/types/files'
 import { ProjectRoots, resolveExistingPath } from './projectRoots'
 import { randomUUID } from 'node:crypto'
@@ -257,7 +258,23 @@ class EditorWindow extends BaseWindow {
     if (!pathname || this.lifecycle === WindowLifecycle.QUITTED) return
     const host = this._accessor.sessionHost
     void host.changeFolder(this, pathname, replace)
-      .catch(error => host.report(error, this.sessionStateId))
+      .catch((error: unknown) => {
+        // A root overlapping an open folder is rejected user input, not a
+        // session failure; `report()` would show a misleading
+        // "session could not be saved" notice for it.
+        if (error instanceof Error && error.message === 'overlap') {
+          const win = this.browserWindow
+          if (win && !win.isDestroyed()) {
+            win.webContents.send('mt::show-notification', {
+              title: t('menu.file.addFolder'),
+              type: 'warning',
+              message: t('sideBar.tree.overlappingFolder')
+            })
+          }
+          return
+        }
+        host.report(error, this.sessionStateId)
+      })
   }
 
   openTabsFromPaths(filePaths: string[], fileOptions: Record<string, FileOpenOptions> = {}): void {
