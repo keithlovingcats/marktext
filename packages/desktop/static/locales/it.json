@@ -122,6 +122,7 @@
       "sourceCodeMode": "Modalità codice sorgente",
       "typewriterMode": "Modalità macchina da scrivere",
       "focusMode": "Modalità focalizzata",
+      "wideMode": "Modalità ampia",
       "toggleTableOfContents": "Mostra/nascondi Sommario",
       "reloadImages": "Ricarica immagini",
       "showDeveloperTools": "Mostra strumenti di sviluppo",
@@ -224,6 +225,8 @@
     "caseSensitive": "Maiuscole/Minuscole",
     "wholeWord": "Seleziona l’intera parola",
     "useRegex": "Usa espressioni regolari",
+    "includeIgnored": "Includi i file ignorati",
+    "includeHidden": "Includi i file nascosti",
     "replacementPlaceholder": "Sostituisci",
     "replaceAll": "Sostituisci tutto",
     "replaceSingle": "Sostituzione singola",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Mostra più corrispondenze",
       "searchInFolders": "Cerca nella cartella",
       "partialSearch": "Non è stato possibile cercare in talune cartelle.",
+      "replaceConfirmTitle": "Sostituisci nella cartella",
+      "replaceConfirmMessage": "Sostituire {matchCount} corrispondenze in {fileCount} file?",
+      "replaceDone": "Sostituite {matchCount} corrispondenze in {fileCount} file",
       "noSearchableFolders": "Nessuna cartella disponibile per la ricerca."
     },
     "tree": {
       "openedFiles": "File aperti",
+      "filterPlaceholder": "Filtra i file…",
       "resizeOpenedFiles": "Ridimensiona l’elenco dei file aperti",
       "saveAll": "Salva tutti",
       "closeAll": "Chiudi tutti",
@@ -256,6 +263,7 @@
       "retryFolder": "Riprova",
       "loadingFolder": "Caricamento della cartella…",
       "unavailableFolder": "Cartella non disponibile",
+      "overlappingFolder": "La cartella si sovrappone a una cartella già aperta.",
       "folderAlreadyAdded": "Questa cartella è già stata aggiunta",
       "fileOutsideFolders": "Questo file non è presente in una cartella aggiunta.",
       "sessionSaveFailed": "Impossibile salvare la sessione"
@@ -272,7 +280,8 @@
     "icons": {
       "files": "File",
       "search": "Cerca",
-      "settings": "Impostazioni"
+      "settings": "Impostazioni",
+      "sort": "Ordina i file"
     },
     "move": {
       "title": "Spostamento file o cartella",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Menu applicazione",
+    "toggleWideMode": "Attiva/disattiva la modalità ampia",
     "minimize": "Riduci a icona",
     "maximize": "Ingrandisci",
     "restore": "Ripristina",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Modalità codice sorgente",
       "typewriterMode": "Modalità macchina da scrivere",
       "focusMode": "Modalità focalizzata",
+      "wideMode": "Modalità ampia",
       "toggleSourceCodeMode": "Attiva/disattiva modalità codice sorgente",
       "toggleTypewriterMode": "Attiva/disattiva modalità macchina da scrivere",
       "toggleFocusMode": "Attiva/disattiva modalità focalizzata",

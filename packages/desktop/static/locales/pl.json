@@ -122,6 +122,7 @@
       "sourceCodeMode": "Tryb kodu źródłowego",
       "typewriterMode": "Tryb maszyny do pisania",
       "focusMode": "Tryb skupienia",
+      "wideMode": "Tryb szeroki",
       "toggleTableOfContents": "Pokaż spis treści",
       "reloadImages": "Wczytaj ponownie obrazy",
       "showDeveloperTools": "Pokaż narzędzia deweloperskie",
@@ -224,6 +225,8 @@
     "caseSensitive": "Uwzględniaj wielkość liter",
     "wholeWord": "Całe słowa",
     "useRegex": "Użyj wyrażenia regularnego",
+    "includeIgnored": "Uwzględnij ignorowane pliki",
+    "includeHidden": "Uwzględnij ukryte pliki",
     "replacementPlaceholder": "Zamień na",
     "replaceAll": "Zamień wszystko",
     "replaceSingle": "Zamień",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Pokaż więcej dopasowań",
       "searchInFolders": "Znajdź w folderze",
       "partialSearch": "Nie udało się przeszukać niektórych folderów.",
+      "replaceConfirmTitle": "Zamień w folderze",
+      "replaceConfirmMessage": "Zamienić {matchCount} dopasowań w {fileCount} plikach?",
+      "replaceDone": "Zamieniono {matchCount} dopasowań w {fileCount} plikach",
       "noSearchableFolders": "Brak folderów do przeszukania."
     },
     "tree": {
       "openedFiles": "Otwarte pliki",
+      "filterPlaceholder": "Filtruj pliki…",
       "resizeOpenedFiles": "Zmień rozmiar listy otwartych plików",
       "saveAll": "Zapisz wszystko",
       "closeAll": "Zamknij wszystko",
@@ -256,6 +263,7 @@
       "retryFolder": "Ponów",
       "loadingFolder": "Wczytywanie folderu…",
       "unavailableFolder": "Folder niedostępny",
+      "overlappingFolder": "Folder nakłada się na już otwarty folder.",
       "folderAlreadyAdded": "Ten folder został już dodany.",
       "fileOutsideFolders": "Ten plik nie znajduje się w żadnym z dodanych folderów.",
       "sessionSaveFailed": "Nie udało się zapisać sesji"
@@ -272,7 +280,8 @@
     "icons": {
       "files": "Pliki",
       "search": "Szukaj",
-      "settings": "Ustawienia"
+      "settings": "Ustawienia",
+      "sort": "Sortuj pliki"
     },
     "move": {
       "title": "Przenieś plik lub folder",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Menu aplikacji",
+    "toggleWideMode": "Przełącz tryb szeroki",
     "minimize": "Minimalizuj",
     "maximize": "Maksymalizuj",
     "restore": "Przywróć",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Tryb kodu źródłowego",
       "typewriterMode": "Tryb maszyny do pisania",
       "focusMode": "Tryb skupienia",
+      "wideMode": "Tryb szeroki",
       "toggleSourceCodeMode": "Przełącz tryb kodu źródłowego",
       "toggleTypewriterMode": "Przełącz tryb maszyny do pisania",
       "toggleFocusMode": "Przełącz tryb skupienia",

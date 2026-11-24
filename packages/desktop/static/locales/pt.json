@@ -122,6 +122,7 @@
       "sourceCodeMode": "Modo Código Fonte",
       "typewriterMode": "Modo Máquina de Escrever",
       "focusMode": "Modo Foco",
+      "wideMode": "Modo amplo",
       "toggleTableOfContents": "Mostrar sumário",
       "reloadImages": "Recarregar Imagens",
       "showDeveloperTools": "Mostrar Ferramentas de Desenvolvedor",
@@ -224,6 +225,8 @@
     "caseSensitive": "Sensível a Maiúsculas",
     "wholeWord": "Selecionar palavra inteira",
     "useRegex": "Usar consulta como RegEx",
+    "includeIgnored": "Incluir arquivos ignorados",
+    "includeHidden": "Incluir arquivos ocultos",
     "replacementPlaceholder": "Substituição",
     "replaceAll": "Substituir Todos",
     "replaceSingle": "Substituir Um",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Mostrar mais correspondências",
       "searchInFolders": "Localizar na Pasta",
       "partialSearch": "Não foi possível pesquisar algumas pastas.",
+      "replaceConfirmTitle": "Substituir na pasta",
+      "replaceConfirmMessage": "Substituir {matchCount} correspondências em {fileCount} arquivos?",
+      "replaceDone": "{matchCount} correspondências substituídas em {fileCount} arquivos",
       "noSearchableFolders": "Nenhuma pasta disponível para pesquisar."
     },
     "tree": {
       "openedFiles": "Arquivos abertos",
+      "filterPlaceholder": "Filtrar arquivos…",
       "saveAll": "Salvar Todos",
       "closeAll": "Fechar Todos",
       "emptyProject": "Projeto vazio",
@@ -255,6 +262,7 @@
       "retryFolder": "Tentar novamente",
       "loadingFolder": "Carregando pasta…",
       "unavailableFolder": "Pasta indisponível",
+      "overlappingFolder": "A pasta se sobrepõe a uma pasta já aberta.",
       "folderAlreadyAdded": "Esta pasta já foi adicionada.",
       "fileOutsideFolders": "Este arquivo não está em uma pasta adicionada.",
       "sessionSaveFailed": "Não foi possível salvar a sessão",
@@ -272,7 +280,8 @@
     "icons": {
       "files": "Arquivos",
       "search": "Pesquisar",
-      "settings": "Configurações"
+      "settings": "Configurações",
+      "sort": "Ordenar arquivos"
     },
     "move": {
       "title": "Mover arquivo ou pasta",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Menu do aplicativo",
+    "toggleWideMode": "Alternar modo amplo",
     "minimize": "Minimizar",
     "maximize": "Maximizar",
     "restore": "Restaurar",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Modo Código Fonte",
       "typewriterMode": "Modo Máquina de Escrever",
       "focusMode": "Modo Foco",
+      "wideMode": "Modo amplo",
       "toggleSourceCodeMode": "Alternar Modo Código Fonte",
       "toggleTypewriterMode": "Alternar Modo Máquina de Escrever",
       "toggleFocusMode": "Alternar Modo Foco",

@@ -122,6 +122,7 @@
       "sourceCodeMode": "Kaynak Kod Modu",
       "typewriterMode": "Daktilo Modu",
       "focusMode": "Odak Modu",
+      "wideMode": "Geniş mod",
       "toggleTableOfContents": "İçindekileri göster",
       "reloadImages": "Görselleri Yeniden Yükle",
       "showDeveloperTools": "Geliştirici Araçlarını Göster",
@@ -224,6 +225,8 @@
     "caseSensitive": "Büyük/Küçük Harf Duyarlı",
     "wholeWord": "Tam sözcük seç",
     "useRegex": "Sorguyu RegEx olarak kullan",
+    "includeIgnored": "Yoksayılan dosyaları dahil et",
+    "includeHidden": "Gizli dosyaları dahil et",
     "replacementPlaceholder": "Değiştirme",
     "replaceAll": "Tümünü Değiştir",
     "replaceSingle": "Tek Değiştir",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Daha fazla eşleşme göster",
       "searchInFolders": "Klasörde Bul",
       "partialSearch": "Bazı klasörlerde arama yapılamadı.",
+      "replaceConfirmTitle": "Klasörde değiştir",
+      "replaceConfirmMessage": "{fileCount} dosyada {matchCount} eşleşme değiştirilsin mi?",
+      "replaceDone": "{fileCount} dosyada {matchCount} eşleşme değiştirildi",
       "noSearchableFolders": "Aranabilecek klasör yok."
     },
     "tree": {
       "openedFiles": "Açık dosyalar",
+      "filterPlaceholder": "Dosyaları filtrele…",
       "saveAll": "Tümünü Kaydet",
       "closeAll": "Tümünü Kapat",
       "emptyProject": "Boş proje",
@@ -255,6 +262,7 @@
       "retryFolder": "Yeniden dene",
       "loadingFolder": "Klasör yükleniyor…",
       "unavailableFolder": "Klasör kullanılamıyor",
+      "overlappingFolder": "Klasör, zaten açık olan bir klasörle çakışıyor.",
       "folderAlreadyAdded": "Bu klasör zaten eklendi.",
       "fileOutsideFolders": "Bu dosya eklenen klasörlerin hiçbirinde değil.",
       "sessionSaveFailed": "Oturum kaydedilemedi",
@@ -272,7 +280,8 @@
     "icons": {
       "files": "Dosyalar",
       "search": "Ara",
-      "settings": "Ayarlar"
+      "settings": "Ayarlar",
+      "sort": "Dosyaları sırala"
     },
     "move": {
       "title": "Dosyayı veya klasörü taşı",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Uygulama Menüsü",
+    "toggleWideMode": "Geniş modu değiştir",
     "minimize": "Simge Durumuna Küçült",
     "maximize": "Ekranı Kapla",
     "restore": "Önceki Boyut",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Kaynak Kod Modu",
       "typewriterMode": "Daktilo Modu",
       "focusMode": "Odak Modu",
+      "wideMode": "Geniş mod",
       "toggleSourceCodeMode": "Kaynak Kod Modunu Aç/Kapat",
       "toggleTypewriterMode": "Daktilo Modunu Aç/Kapat",
       "toggleFocusMode": "Odak Modunu Aç/Kapat",

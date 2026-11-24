@@ -122,6 +122,7 @@
       "sourceCodeMode": "Modo Código Fuente",
       "typewriterMode": "Modo Máquina de Escribir",
       "focusMode": "Modo Enfoque",
+      "wideMode": "Modo ancho",
       "toggleTableOfContents": "Mostrar tabla de contenido",
       "reloadImages": "Recargar Imágenes",
       "showDeveloperTools": "Mostrar Herramientas de Desarrollador",
@@ -224,6 +225,8 @@
     "caseSensitive": "Distinguir Mayúsculas",
     "wholeWord": "Seleccionar palabra completa",
     "useRegex": "Usar consulta como RegEx",
+    "includeIgnored": "Incluir archivos ignorados",
+    "includeHidden": "Incluir archivos ocultos",
     "replacementPlaceholder": "Reemplazo",
     "replaceAll": "Reemplazar",
     "replaceSingle": "Reemplazar Uno",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Mostrar más coincidencias",
       "searchInFolders": "Buscar en Carpeta",
       "partialSearch": "No se pudo buscar en algunas carpetas.",
+      "replaceConfirmTitle": "Reemplazar en carpeta",
+      "replaceConfirmMessage": "¿Reemplazar {matchCount} coincidencias en {fileCount} archivos?",
+      "replaceDone": "Se reemplazaron {matchCount} coincidencias en {fileCount} archivos",
       "noSearchableFolders": "No hay carpetas disponibles para buscar."
     },
     "tree": {
       "openedFiles": "Archivos abiertos",
+      "filterPlaceholder": "Filtrar archivos…",
       "saveAll": "Guardar",
       "closeAll": "Cerrar",
       "emptyProject": "Proyecto vacío",
@@ -255,6 +262,7 @@
       "retryFolder": "Reintentar",
       "loadingFolder": "Cargando carpeta…",
       "unavailableFolder": "Carpeta no disponible",
+      "overlappingFolder": "La carpeta se superpone con una carpeta ya abierta.",
       "folderAlreadyAdded": "Esta carpeta ya se ha agregado.",
       "fileOutsideFolders": "Este archivo no está en ninguna carpeta agregada.",
       "sessionSaveFailed": "No se pudo guardar la sesión",
@@ -272,7 +280,8 @@
     "icons": {
       "files": "Archivos",
       "search": "Buscar",
-      "settings": "Configuración"
+      "settings": "Configuración",
+      "sort": "Ordenar archivos"
     },
     "move": {
       "title": "Mover archivo o carpeta",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Menú de la aplicación",
+    "toggleWideMode": "Alternar modo ancho",
     "minimize": "Minimizar",
     "maximize": "Maximizar",
     "restore": "Restaurar",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Modo Código Fuente",
       "typewriterMode": "Modo Máquina de Escribir",
       "focusMode": "Modo Enfoque",
+      "wideMode": "Modo ancho",
       "toggleSourceCodeMode": "Alternar Modo Código Fuente",
       "toggleTypewriterMode": "Alternar Modo Máquina de Escribir",
       "toggleFocusMode": "Alternar Modo Enfoque",

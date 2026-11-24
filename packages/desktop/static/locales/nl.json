@@ -122,6 +122,7 @@
       "sourceCodeMode": "Broncodeweergave",
       "typewriterMode": "Typemachinestand",
       "focusMode": "Focusstand",
+      "wideMode": "Brede modus",
       "toggleTableOfContents": "Inhoudsopgave tonen",
       "reloadImages": "Afbeeldingen herladen",
       "showDeveloperTools": "Ontwikkelaarshulpmiddelen tonen",
@@ -224,6 +225,8 @@
     "caseSensitive": "Hoofdlettergevoelig",
     "wholeWord": "Heel woord selecteren",
     "useRegex": "Gebruik als reguliere expressie",
+    "includeIgnored": "Genegeerde bestanden opnemen",
+    "includeHidden": "Verborgen bestanden opnemen",
     "replacementPlaceholder": "Vervanging",
     "replaceAll": "Alles vervangen",
     "replaceSingle": "Enkele vervanging",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Meer resultaten tonen",
       "searchInFolders": "Zoeken in map",
       "partialSearch": "Sommige mappen konden niet worden doorzocht.",
+      "replaceConfirmTitle": "Vervangen in map",
+      "replaceConfirmMessage": "{matchCount} overeenkomsten in {fileCount} bestanden vervangen?",
+      "replaceDone": "{matchCount} overeenkomsten vervangen in {fileCount} bestanden",
       "noSearchableFolders": "Geen mappen beschikbaar om te doorzoeken."
     },
     "tree": {
       "openedFiles": "Geopende bestanden",
+      "filterPlaceholder": "Bestanden filteren…",
       "saveAll": "Alles opslaan",
       "closeAll": "Alles sluiten",
       "emptyProject": "Leeg project",
@@ -255,6 +262,7 @@
       "retryFolder": "Opnieuw proberen",
       "loadingFolder": "Map laden…",
       "unavailableFolder": "Map niet beschikbaar",
+      "overlappingFolder": "De map overlapt met een al geopende map.",
       "folderAlreadyAdded": "Deze map is al toegevoegd.",
       "fileOutsideFolders": "Dit bestand staat niet in een toegevoegde map.",
       "sessionSaveFailed": "Kan sessie niet opslaan",
@@ -272,7 +280,8 @@
     "icons": {
       "files": "Bestanden",
       "search": "Zoeken",
-      "settings": "Instellingen"
+      "settings": "Instellingen",
+      "sort": "Bestanden sorteren"
     },
     "move": {
       "title": "Bestand of map verplaatsen",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Toepassingsmenu",
+    "toggleWideMode": "Brede modus schakelen",
     "minimize": "Minimaliseren",
     "maximize": "Maximaliseren",
     "restore": "Vorig formaat",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Broncodeweergave",
       "typewriterMode": "Typemachinestand",
       "focusMode": "Focusstand",
+      "wideMode": "Brede modus",
       "toggleSourceCodeMode": "Broncodeweergave in-/uitschakelen",
       "toggleTypewriterMode": "Typemachinestand in-/uitschakelen",
       "toggleFocusMode": "Focusstand in-/uitschakelen",

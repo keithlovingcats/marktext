@@ -122,6 +122,7 @@
       "sourceCodeMode": "Quellcode-Modus",
       "typewriterMode": "Schreibmaschinen-Modus",
       "focusMode": "Fokus-Modus",
+      "wideMode": "Breiter Modus",
       "toggleTableOfContents": "Inhaltsverzeichnis anzeigen",
       "reloadImages": "Bilder neu laden",
       "showDeveloperTools": "Entwicklertools anzeigen",
@@ -224,6 +225,8 @@
     "caseSensitive": "Groß-/Kleinschreibung beachten",
     "wholeWord": "Ganzes Wort",
     "useRegex": "Reguläre Ausdrücke verwenden",
+    "includeIgnored": "Ignorierte Dateien einbeziehen",
+    "includeHidden": "Versteckte Dateien einbeziehen",
     "replacementPlaceholder": "Ersetzen",
     "replaceAll": "Alle ersetzen",
     "replaceSingle": "Einzeln ersetzen",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Weitere Treffer anzeigen",
       "searchInFolders": "Im Ordner suchen",
       "partialSearch": "Einige Ordner konnten nicht durchsucht werden.",
+      "replaceConfirmTitle": "Im Ordner ersetzen",
+      "replaceConfirmMessage": "{matchCount} Übereinstimmungen in {fileCount} Dateien ersetzen?",
+      "replaceDone": "{matchCount} Übereinstimmungen in {fileCount} Dateien ersetzt",
       "noSearchableFolders": "Keine Ordner zum Durchsuchen verfügbar."
     },
     "tree": {
       "openedFiles": "Geöffnete Dateien",
+      "filterPlaceholder": "Dateien filtern…",
       "saveAll": "Alle speichern",
       "closeAll": "Alle schließen",
       "emptyProject": "Leeres Projekt",
@@ -255,6 +262,7 @@
       "retryFolder": "Erneut versuchen",
       "loadingFolder": "Ordner wird geladen…",
       "unavailableFolder": "Ordner nicht verfügbar",
+      "overlappingFolder": "Der Ordner überschneidet sich mit einem bereits geöffneten Ordner.",
       "folderAlreadyAdded": "Dieser Ordner wurde bereits hinzugefügt.",
       "fileOutsideFolders": "Diese Datei befindet sich in keinem hinzugefügten Ordner.",
       "sessionSaveFailed": "Sitzung konnte nicht gespeichert werden",
@@ -272,7 +280,8 @@
     "icons": {
       "files": "Dateien",
       "search": "Suchen",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "sort": "Dateien sortieren"
     },
     "move": {
       "title": "Datei oder Ordner verschieben",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Anwendungsmenü",
+    "toggleWideMode": "Breiten Modus umschalten",
     "minimize": "Minimieren",
     "maximize": "Maximieren",
     "restore": "Wiederherstellen",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Quellcode-Modus",
       "typewriterMode": "Schreibmaschinen-Modus",
       "focusMode": "Fokus-Modus",
+      "wideMode": "Breiter Modus",
       "toggleSourceCodeMode": "Quellcode-Modus umschalten",
       "toggleTypewriterMode": "Schreibmaschinen-Modus umschalten",
       "toggleFocusMode": "Fokus-Modus umschalten",

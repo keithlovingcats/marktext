@@ -122,6 +122,7 @@
       "sourceCodeMode": "Mode code source",
       "typewriterMode": "Mode machine à écrire",
       "focusMode": "Mode focus",
+      "wideMode": "Mode large",
       "toggleTableOfContents": "Afficher la table des matières",
       "reloadImages": "Recharger les images",
       "showDeveloperTools": "Afficher les outils de développement",
@@ -224,6 +225,8 @@
     "caseSensitive": "Sensible à la casse",
     "wholeWord": "Mot entier",
     "useRegex": "Utiliser les expressions régulières",
+    "includeIgnored": "Inclure les fichiers ignorés",
+    "includeHidden": "Inclure les fichiers cachés",
     "replacementPlaceholder": "Remplacer",
     "replaceAll": "Remplacer tout",
     "replaceSingle": "Remplacer un",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Afficher plus de correspondances",
       "searchInFolders": "Rechercher dans le dossier",
       "partialSearch": "Impossible de rechercher dans certains dossiers.",
+      "replaceConfirmTitle": "Remplacer dans le dossier",
+      "replaceConfirmMessage": "Remplacer {matchCount} occurrences dans {fileCount} fichiers ?",
+      "replaceDone": "{matchCount} occurrences remplacées dans {fileCount} fichiers",
       "noSearchableFolders": "Aucun dossier disponible pour la recherche."
     },
     "tree": {
       "openedFiles": "Fichiers ouverts",
+      "filterPlaceholder": "Filtrer les fichiers…",
       "saveAll": "Tout enregistrer",
       "closeAll": "Tout fermer",
       "emptyProject": "Projet vide",
@@ -255,6 +262,7 @@
       "retryFolder": "Réessayer",
       "loadingFolder": "Chargement du dossier…",
       "unavailableFolder": "Dossier indisponible",
+      "overlappingFolder": "Le dossier chevauche un dossier déjà ouvert.",
       "folderAlreadyAdded": "Ce dossier a déjà été ajouté.",
       "fileOutsideFolders": "Ce fichier ne se trouve dans aucun dossier ajouté.",
       "sessionSaveFailed": "Impossible d’enregistrer la session",
@@ -272,7 +280,8 @@
     "icons": {
       "files": "Fichiers",
       "search": "Rechercher",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "sort": "Trier les fichiers"
     },
     "move": {
       "title": "Déplacer un fichier ou un dossier",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Menu de l'application",
+    "toggleWideMode": "Basculer le mode large",
     "minimize": "Réduire",
     "maximize": "Agrandir",
     "restore": "Restaurer",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Mode code source",
       "typewriterMode": "Mode machine à écrire",
       "focusMode": "Mode focus",
+      "wideMode": "Mode large",
       "toggleSourceCodeMode": "Basculer le mode code source",
       "toggleTypewriterMode": "Basculer le mode machine à écrire",
       "toggleFocusMode": "Basculer le mode focus",

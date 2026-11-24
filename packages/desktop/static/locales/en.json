@@ -122,6 +122,7 @@
       "sourceCodeMode": "Source Code Mode",
       "typewriterMode": "Typewriter Mode",
       "focusMode": "Focus Mode",
+      "wideMode": "Wide Mode",
       "toggleTableOfContents": "Show Table of Contents",
       "reloadImages": "Reload Images",
       "showDeveloperTools": "Show Developer Tools",
@@ -224,6 +225,8 @@
     "caseSensitive": "Case Sensitive",
     "wholeWord": "Select whole word",
     "useRegex": "Use query as RegEx",
+    "includeIgnored": "Include ignored files",
+    "includeHidden": "Include hidden files",
     "replacementPlaceholder": "Replacement",
     "replaceAll": "Replace All",
     "replaceSingle": "Replace Single",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Show more matches",
       "searchInFolders": "Find in Folder",
       "partialSearch": "Some folders could not be searched.",
+      "replaceConfirmTitle": "Replace in Folder",
+      "replaceConfirmMessage": "Replace {matchCount} matches in {fileCount} files?",
+      "replaceDone": "Replaced {matchCount} matches in {fileCount} files",
       "noSearchableFolders": "No available folders to search."
     },
     "tree": {
       "openedFiles": "Opened files",
+      "filterPlaceholder": "Filter files…",
       "resizeOpenedFiles": "Resize opened files list",
       "saveAll": "Save All",
       "closeAll": "Close All",
@@ -256,6 +263,7 @@
       "retryFolder": "Retry",
       "loadingFolder": "Loading folder…",
       "unavailableFolder": "Folder unavailable",
+      "overlappingFolder": "The folder overlaps an already open folder.",
       "folderAlreadyAdded": "This folder has already been added.",
       "fileOutsideFolders": "This file is not in an added folder.",
       "sessionSaveFailed": "Unable to save session"
@@ -272,7 +280,8 @@
     "icons": {
       "files": "Files",
       "search": "Search",
-      "settings": "Settings"
+      "settings": "Settings",
+      "sort": "Sort Files"
     },
     "move": {
       "title": "Move file or folder",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Application Menu",
+    "toggleWideMode": "Toggle Wide Mode",
     "minimize": "Minimize",
     "maximize": "Maximize",
     "restore": "Restore",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Source Code Mode",
       "typewriterMode": "Typewriter Mode",
       "focusMode": "Focus Mode",
+      "wideMode": "Wide Mode",
       "toggleSourceCodeMode": "Toggle Source Code Mode",
       "toggleTypewriterMode": "Toggle Typewriter Mode",
       "toggleFocusMode": "Toggle Focus Mode",

@@ -122,6 +122,7 @@
       "sourceCodeMode": "Режим исходного кода",
       "typewriterMode": "Режим печатной машинки",
       "focusMode": "Режим фокусировки",
+      "wideMode": "Широкий режим",
       "toggleTableOfContents": "Показать оглавление",
       "reloadImages": "Обновить изображения",
       "showDeveloperTools": "Инструменты разработчика",
@@ -224,6 +225,8 @@
     "caseSensitive": "Учитывать регистр",
     "wholeWord": "Только целые слова",
     "useRegex": "Регулярное выражение",
+    "includeIgnored": "Включая игнорируемые файлы",
+    "includeHidden": "Включая скрытые файлы",
     "replacementPlaceholder": "Замена",
     "replaceAll": "Заменить всё",
     "replaceSingle": "Заменить",
@@ -242,10 +245,14 @@
       "showMoreMatches": "Показать ещё",
       "searchInFolders": "Найти в папке",
       "partialSearch": "Не удалось выполнить поиск в некоторых папках.",
+      "replaceConfirmTitle": "Заменить в папке",
+      "replaceConfirmMessage": "Заменить {matchCount} совпадений в {fileCount} файлах?",
+      "replaceDone": "Заменено {matchCount} совпадений в {fileCount} файлах",
       "noSearchableFolders": "Нет доступных папок для поиска."
     },
     "tree": {
       "openedFiles": "Открытые файлы",
+      "filterPlaceholder": "Фильтр файлов…",
       "saveAll": "Сохранить всё",
       "closeAll": "Закрыть всё",
       "emptyProject": "Пустой проект",
@@ -255,6 +262,7 @@
       "retryFolder": "Повторить",
       "loadingFolder": "Загрузка папки…",
       "unavailableFolder": "Папка недоступна",
+      "overlappingFolder": "Папка пересекается с уже открытой папкой.",
       "folderAlreadyAdded": "Эта папка уже добавлена.",
       "fileOutsideFolders": "Этот файл не находится в добавленной папке.",
       "sessionSaveFailed": "Не удалось сохранить сеанс",
@@ -272,7 +280,8 @@
     "icons": {
       "files": "Файлы",
       "search": "Поиск",
-      "settings": "Настройки"
+      "settings": "Настройки",
+      "sort": "Сортировать файлы"
     },
     "move": {
       "title": "Перемещение файла или папки",
@@ -292,6 +301,7 @@
   },
   "titleBar": {
     "applicationMenu": "Меню приложения",
+    "toggleWideMode": "Переключить широкий режим",
     "minimize": "Свернуть",
     "maximize": "Развернуть",
     "restore": "Свернуть в окно",
@@ -879,6 +889,7 @@
       "sourceCodeMode": "Режим исходного кода",
       "typewriterMode": "Режим печатной машинки",
       "focusMode": "Режим фокусировки",
+      "wideMode": "Широкий режим",
       "toggleSourceCodeMode": "Режим исходного кода",
       "toggleTypewriterMode": "Режим печатной машинки",
       "toggleFocusMode": "Режим фокусировки",
