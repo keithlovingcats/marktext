@@ -3,206 +3,100 @@
 <h1 align="center">MarkText</h1>
 
 <div align="center">
-  <a href="https://twitter.com/intent/tweet?via=marktextme&url=https://github.com/marktext/marktext/&text=What%20do%20you%20want%20to%20say%20to%20app?&hashtags=happyMarkText">
-    <img src="https://img.shields.io/twitter/url/https/github.com/marktext/marktext.svg?style=for-the-badge" alt="twitter">
-  </a>
-</div>
-<div align="center">
   <strong>:high_brightness: Next generation markdown editor :crescent_moon:</strong><br>
-  A simple and elegant open-source markdown editor that focused on speed and usability.<br>
-  <sub>Available for Linux, macOS and Windows.</sub>
+  A simple and elegant open-source markdown editor that focused on speed and usability.
 </div>
 
-<br>
+## 关于 MarkText
 
-<div align="center">
-  <!-- License -->
-  <a href="LICENSE">
-    <img src="https://img.shields.io/github/license/marktext/marktext.svg" alt="LICENSE">
-  </a>
-  <!-- Downloads total -->
-  <a href="https://github.com/marktext/marktext/releases">
-    <img src="https://img.shields.io/github/downloads/marktext/marktext/total.svg" alt="total download">
-  </a>
-  <!-- Downloads latest release -->
-  <a href="https://github.com/marktext/marktext/releases/latest">
-    <img src="https://img.shields.io/github/downloads/marktext/marktext/latest/total.svg" alt="latest download">
-  </a>
-  <!-- sponsors -->
-  <a href="https://opencollective.com/marktext">
-    <img src="https://opencollective.com/marktext/tiers/silver-sponsors/badge.svg?label=SilverSponsors&color=brightgreen" alt="sponsors">
-  </a>
-</div>
+MarkText 是一个基于 Electron + Vue 3 的所见即所得（WYSIWYG）Markdown 编辑器，支持
+CommonMark、GitHub Flavored Markdown、数学公式（KaTeX）、Mermaid 与 PlantUML 图表，
+提供专注模式、打字机模式和源码模式，可导出 **HTML** 和 **PDF**，支持多种主题
+（Cadmium Light、Material Dark 等），可直接粘贴剪贴板中的图片。
 
-<div align="center">
-  <h3>
-    <a href="https://marktext.me">
-      Website
-    </a>
-    <span> | </span>
-    <a href="https://github.com/marktext/marktext#features">
-      Features
-    </a>
-    <span> | </span>
-    <a href="https://github.com/marktext/marktext#download-and-installation">
-      Downloads
-    </a>
-    <span> | </span>
-    <a href="https://github.com/marktext/marktext#development">
-      Development
-    </a>
-    <span> | </span>
-    <a href="https://github.com/marktext/marktext#contribution">
-      Contribution
-    </a>
-  </h3>
-</div>
+本仓库是 [marktext/marktext](https://github.com/marktext/marktext) 的分支
+（基于上游 `develop`，版本 0.24.0-dev），在此基础上增加了若干功能增强，见下文
+「本分支的改动」。官方文档、安装方式和贡献指南请参考上游仓库：
 
-<div align="center">
-  <sub>Translations:</sub>
-  <a href="docs/i18n/README-zh_cn.md#readme">
-    <span>:cn:</span>
-  </a>
-  <a href="docs/i18n/README-zh_tw.md#readme">
-    <span>:taiwan:</span>
-  </a>
-  <a href="docs/i18n/README-jp.md#readme">
-    <span>:jp:</span>
-  </a>
-  <a href="docs/i18n/README-fr.md#readme">
-    <span>:fr:</span>
-  </a>
-  <a href="docs/i18n/README-tr.md#readme">
-    <span>:tr:</span>
-  </a>
-  <a href="docs/i18n/README-es.md#readme">
-    <span>:es:</span>
-  </a>
-  <a href="docs/i18n/README-pt.md#readme">
-    <span>:portugal:</span>
-  </a>
-  <a href="docs/i18n/README-kr.md#readme">
-    <span>:kr:</span>
-  </a>
-  <a href="docs/i18n/README-bn.md#readme">
-    <span>:bangladesh:</span>
-  </a>
-</div>
+- [官网](https://marktext.me) / [用户文档](https://marktext.me/docs/introduction)
+- [开发者文档](https://marktext.me/docs/dev/overview)
+- [Contributing Guide](.github/CONTRIBUTING.md)
 
-<div align="center">
-  <sub>This Markdown editor that could. Built with ❤︎ by
-    <a href="https://github.com/Jocs">Jocs</a> and
-    <a href="https://github.com/marktext/marktext/graphs/contributors">
-      contributors
-    </a>
-    .
-  </sub>
-</div>
+<p align="center"><img src="docs/assets/marktext.png" alt="MarkText 截图" width="600"></p>
 
-<br />
+## 本分支的改动（keith-enhance）
 
-<h2 align="center">Sponsors</h2>
+### 1. 宽屏编辑模式（Wide Mode）
 
-MarkText is an open-source Markdown editor powered by the support of its community. If MarkText improves your workflow, please consider [sponsoring the project](https://github.com/sponsors/marktext). Thank you to all the sponsors ❤️
+- 默认情况下编辑器正文受版心宽度限制；开启宽屏模式后，文档（WYSIWYG 与源码模式）
+  直接铺满整个视口。
+- 入口与其他视图模式一致：标题栏按钮、`视图` 菜单复选框、命令面板，快捷键
+  `Ctrl+Alt+W`（macOS 为 `⌘⌥W`，均可在键位设置中修改）。
+- 状态随窗口布局 checkpoint 持久化，重启后保留。
 
-**Special Sponsor**
+### 2. 文件侧边栏增强
 
-<table>
-<tr>
-<td width="182"><a href="https://serpapi.com/?utm_source=marktext"><img src="docs/assets/sponsors/serpapi.png" width="150"></a></td>
-<td align="left"><a href="https://serpapi.com/?utm_source=marktext">Scrape Google and other search engines from our fast, easy, and complete API.</a></td>
-</tr>
-</table>
+- **排序**：文件列表头部新增排序按钮（弹出面板），可在创建时间 / 修改时间 /
+  文件名之间切换排序字段，并切换升序 / 降序；排序在原地进行，不影响已折叠
+  的目录状态；目录跟随同一排序方向。
+- **文件树过滤**：文件树上方新增文件名过滤框，实时过滤；过滤期间折叠的目录
+  （包括根目录）自动展开显示以便定位目标文件。
+- **已打开文件列表按最近使用排序（MRU）**：面板条目按最近使用时间排序，
+  激活的条目会自动滚动到可见位置（原先的手动拖拽排序由 MRU 取代）。
 
-<!-- current-sponsors:start -->
+### 3. 表格列宽手动调整（Muya 引擎）
 
-**Current Public Sponsors (1)**
+- 将鼠标悬停在表格列的右边缘会出现拖拽手柄，拖动即可调整该列宽度；
+  表格总宽度行为（超宽时换行/溢出）保持不变。
+- 列宽只保存在运行时块状态中，**不会**序列化进 Markdown 或进入撤销栈；
+  结构编辑后自动重新应用；按表头指纹记录，拖拽重排或撤销重建表格时能恢复。
+- 列宽按文档记忆（`setContent` 后清空），切换标签页时随标题折叠等状态一起
+  捕获并恢复。
+- 表格列工具条现在指向表头行时也会显示（原先只在表格顶边悬浮条上）。
 
-[![Current public sponsors](docs/assets/sponsors/current.svg)](https://github.com/sponsors/marktext)
+### 4. 文件夹搜索增强
 
-Only active, public GitHub sponsors are listed here. Thank you to our private sponsors as well.
+- **忽略 / 隐藏文件开关**：搜索框新增「包含被忽略文件（.gitignore）」与
+  「包含隐藏文件」两个持久化开关（底层 ripgrep 已支持，此前缺少 UI）。
+- **上下文行**：每个匹配结果前后显示 2 行上下文，方便判断匹配位置。
+- **全文件夹替换**：支持对整个文件夹执行替换，与搜索使用同一套匹配选项
+  （含正则）；字面量替换以函数方式插入，`$` 等特殊模式不会损坏文件内容；
+  替换前弹出确认框并显示匹配数与文件数；会先保存已打开的标签页再改写文件；
+  完成后弹出通知并自动重新搜索。
+- 所有 ripgrep 调用无条件排除 `.git` 目录（避免噪声与大型对象树拖慢搜索）。
 
-<!-- current-sponsors:end -->
+### 5. 修复与体验改进
 
-## Screenshot
+- 重叠文件夹根目录属于用户操作而非会话失败：显示专门的警告提示，不再误报
+  「无法保存会话」。
+- 窗口上下文切换期间的 checkpoint 拒绝是预期行为；仅连续 3 次过期拒绝才
+  升级为警告，文件夹切换保持安静。
+- 目录监视器无条件忽略 `.git`（文件监视器不忽略，因为其根可能位于 `.git`
+  内部）。
+- 会话编解码器的字段白名单加入 `wideMode`，宽屏模式切换可完整往返持久化。
 
-![](docs/assets/marktext.png?raw=true)
+### 6. 多语言
 
-## Features
+- 上述新增界面文案（搜索开关、文件夹替换确认/完成提示、文件树过滤占位符、
+  侧边栏排序、宽屏模式标签、重叠文件夹警告）已补全 14 个语言：
+  de、en、es、fr、it、ja、ko、nl、pl、pt、ru、tr、zh-CN、zh-TW。
 
-- Realtime preview (WYSIWYG) and a clean and simple interface to get a distraction-free writing experience.
-- Support [CommonMark Spec](https://spec.commonmark.org), [GitHub Flavored Markdown Spec](https://github.github.com/gfm/) and selective support [Pandoc markdown](https://pandoc.org/MANUAL.html#pandocs-markdown).
-- Markdown extensions such as math expressions (KaTeX), front matter and emojis.
-- Support paragraphs and inline style shortcuts to improve your writing efficiency.
-- Output **HTML** and **PDF** files.
-- Various [themes](https://marktext.me/docs/themes): **Cadmium Light**, **Material Dark** etc.
-- Various editing modes: **Source Code mode**, **Typewriter mode**, **Focus mode**.
-- Paste images directly from clipboard.
+## 开发
 
-## Download and Installation
-
-![platform](https://img.shields.io/static/v1.svg?label=Platform&message=Linux%20x64%2Farm64%20|%20macOS%20x64%2Farm64%20|%20Windows%20x64%2Farm64&style=for-the-badge)
-
-|               ![](https://raw.githubusercontent.com/wiki/ryanoasis/nerd-fonts/screenshots/v1.0.x/mac-pass-sm.png)               |               ![](https://raw.githubusercontent.com/wiki/ryanoasis/nerd-fonts/screenshots/v1.0.x/windows-pass-sm.png)               |              ![](https://raw.githubusercontent.com/wiki/ryanoasis/nerd-fonts/screenshots/v1.0.x/linux-pass-sm.png)              |
-| :-----------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------------: |
-| [![Download for macOS](https://img.shields.io/badge/macOS-Download-blue)](https://github.com/marktext/marktext/releases/latest) | [![Download for Windows](https://img.shields.io/badge/Windows-Download-blue)](https://github.com/marktext/marktext/releases/latest) | [![Download for Linux](https://img.shields.io/badge/Linux-Download-blue)](https://github.com/marktext/marktext/releases/latest) |
-
-Want to see new features of the latest version? Please refer to [CHANGELOG](https://marktext.me/docs/changelog).
-
-#### macOS
-
-Requires macOS 13 (Ventura) or later. Universal builds aren't published — pick the matching `arm64` or `x64` installer.
-
-You can either download the latest `marktext-mac-(arm64|x64)-%version%.dmg` from the [release page](https://github.com/marktext/marktext/releases/latest) or install MarkText using [**homebrew cask**](https://github.com/caskroom/homebrew-cask). To use Homebrew-Cask you just need to have [Homebrew](https://brew.sh/) installed.
+- 安装依赖与日常开发请阅读仓库根目录的 [AGENTS.md](AGENTS.md)（构建、测试、
+  目录结构说明）。
+- 常用命令（仓库根目录执行）：
 
 ```bash
-brew install --cask mark-text
+pnpm install
+pnpm run dev          # 开发模式
+pnpm run test         # 单元测试
+pnpm run typecheck    # 类型检查
+pnpm run lint         # ESLint
 ```
 
-#### Windows
-
-Requires Windows 10 or 11. Both x64 and arm64 installers are published — pick the architecture that matches your machine.
-
-Simply download and install MarkText via the setup wizard (`marktext-win-(x64|arm64)-%version%-setup.exe`) and choose whether to install per-user or machine wide. Alternatively, install MarkText using a package manager such as [Chocolatey](https://chocolatey.org/) or [Winget](https://docs.microsoft.com/en-us/windows/package-manager/winget/).
-
-To use Chocolatey, you need to have [Chocolatey](https://chocolatey.org/install) installed:
-
-```bash
-choco install marktext
-```
-
-To use Winget, you need to have [Winget](https://docs.microsoft.com/en-us/windows/package-manager/winget/#install-winget) installed:
-
-```bash
-winget install marktext
-```
-
-#### Linux
-
-Please follow the [Linux installation instructions](https://marktext.me/docs/installation).
-
-#### Other
-
-All binaries for Linux, macOS and Windows can be downloaded from the [release page](https://github.com/marktext/marktext/releases/latest). If a version is unavailable for your system, then please open an [issue](https://github.com/marktext/marktext/issues).
-
-## Development
-
-If you wish to build MarkText yourself, please check out our [build instructions](https://marktext.me/docs/dev/build).
-
-- [User documentation](https://marktext.me/docs/introduction)
-- [Developer documentation](https://marktext.me/docs/dev/overview)
-
-If you have any questions regarding MarkText, you are welcome to write an issue. When doing so please use the default format found when opening an issue. Of course, if you submit a PR directly, it will be greatly appreciated.
-
-## Contribution
-
-MarkText is in development, please make sure to read the [Contributing Guide](.github/CONTRIBUTING.md) before making a pull request. Want to add some features to MarkText? Refer to our [roadmap](https://github.com/marktext/marktext/projects) and open issues.
-
-## Contributors
-
-Thank you to all the people who have already contributed to MarkText[[contributors](https://github.com/marktext/marktext/graphs/contributors)].
-
-<a href="https://github.com/marktext/marktext/graphs/contributors"><img src="https://opencollective.com/marktext/contributors.svg?width=890" /></a>
+- Muya 引擎（`packages/muya`）为独立的 workspace 包 `@muyajs/core`，其列宽
+  相关变更附带单元测试：`packages/muya/src/ui/tableColumnResize/__tests__/columnWidths.spec.ts`。
 
 ## License
 
